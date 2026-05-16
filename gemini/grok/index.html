@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turingtech News | Authoritative News &amp; Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+        
+        :root {
+            --wsj-blue: #003087;
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('https://picsum.photos/id/1015/1200/600');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .nav-link {
+            transition: all 0.2s ease;
+        }
+        
+        .nav-link:hover {
+            color: #003087;
+            border-bottom: 2px solid #003087;
+        }
+        
+        .article-card {
+            transition: transform 0.3s ease;
+        }
+        
+        .article-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background-color: #003087;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased text-gray-900">
+    <!-- TOP BAR / SUBSCRIPTION TEASER -->
+    <div class="bg-[#003087] text-white text-xs py-1.5 text-center">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-4 px-6">
+            <span class="hidden md:inline">Subscribe for unlimited access • Premium analysis &amp; market data</span>
+            <a href="#" class="bg-white text-[#003087] px-5 py-1 text-sm font-semibold hover:bg-gray-100 transition-colors">SUBSCRIBE NOW</a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="border-b border-gray-200 bg-white sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-6">
+            <!-- Top navigation strip -->
+            <div class="flex items-center justify-between py-3 border-b border-gray-200">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-[#003087] text-white flex items-center justify-center text-2xl font-bold rounded">T</div>
+                    <div>
+                        <h1 class="text-3xl font-serif tracking-tight text-[#003087]">TURINGTECH</h1>
+                        <p class="text-[10px] text-gray-500 -mt-1 font-medium">NEWS</p>
+                    </div>
+                </div>
+
+                <!-- Markets Snapshot -->
+                <div class="hidden lg:flex items-center gap-6 text-sm">
+                    <div class="flex items-center gap-2">
+                        <span class="text-green-600 font-medium">DJI</span>
+                        <span class="font-mono">42,387.45</span>
+                        <span class="text-green-600 text-xs">+312.40 (+0.74%)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-red-600 font-medium">S&amp;P</span>
+                        <span class="font-mono">5,892.10</span>
+                        <span class="text-red-600 text-xs">-12.30 (-0.21%)</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-green-600 font-medium">NASDAQ</span>
+                        <span class="font-mono">19,012.34</span>
+                        <span class="text-green-600 text-xs">+87.65 (+0.46%)</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <input type="text" id="search" 
+                               class="bg-gray-100 border border-gray-300 rounded-full pl-10 py-2 w-72 text-sm focus:outline-none focus:border-[#003087]"
+                               placeholder="Search Turingtech News...">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-gray-400"></i>
+                    </div>
+                    <button onclick="alert('Login modal would open here')" 
+                            class="text-sm font-medium hover:text-[#003087]">Sign In</button>
+                    <button onclick="alert('Subscribe flow would start here')"
+                            class="bg-[#003087] text-white px-6 py-2 text-sm font-semibold rounded hover:bg-blue-900 transition-colors">
+                        SUBSCRIBE
+                    </button>
+                </div>
+            </div>
+
+            <!-- MAIN NAV -->
+            <nav class="flex items-center justify-between py-4 text-sm font-medium">
+                <div class="flex items-center gap-8">
+                    <a href="#" class="nav-link text-[#003087] font-semibold">HOME</a>
+                    <a href="#" class="nav-link">WORLD</a>
+                    <a href="#" class="nav-link">U.S.</a>
+                    <a href="#" class="nav-link">BUSINESS</a>
+                    <a href="#" class="nav-link">FINANCE</a>
+                    <a href="#" class="nav-link">TECH</a>
+                    <a href="#" class="nav-link">POLITICS</a>
+                </div>
+                
+                <div class="flex items-center gap-8">
+                    <a href="#" class="nav-link">SPORTS</a>
+                    <a href="#" class="nav-link">HEALTH</a>
+                    <a href="#" class="nav-link">ENTERTAINMENT</a>
+                    <a href="#" class="nav-link">FASHION</a>
+                    <a href="#" class="nav-link">WEATHER</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- AD SPACE: LEADERBOARD ABOVE HERO -->
+    <div class="max-w-7xl mx-auto px-6 py-3 border-b border-gray-200 bg-white">
+        <div class="bg-gray-100 border border-dashed border-gray-300 h-20 flex items-center justify-center text-gray-400 text-sm font-medium">
+            <!-- 970x90 Leaderboard Ad Space -->
+            ADVERTISEMENT • 970×90
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 pt-8 pb-12 grid grid-cols-12 gap-8">
+        
+        <!-- LEFT COLUMN / MAIN CONTENT -->
+        <div class="col-span-12 lg:col-span-8">
+            
+            <!-- HERO -->
+            <div class="hero-bg h-[520px] rounded-xl flex items-end text-white p-10 relative mb-10">
+                <div class="max-w-2xl">
+                    <div class="inline-block bg-red-600 text-white text-xs font-bold px-3 py-1 mb-3">BREAKING</div>
+                    <h2 class="text-5xl leading-tight font-serif font-bold mb-4">
+                        AI Breakthrough: New Model Surpasses Human Experts in Complex Reasoning
+                    </h2>
+                    <p class="text-lg mb-6 line-clamp-3">
+                        Researchers at Turing Labs unveil a system that achieves 94% accuracy on benchmarks previously thought impossible for machines.
+                    </p>
+                    <div class="flex items-center gap-4 text-sm">
+                        <span class="font-medium">Elena Vasquez</span>
+                        <span class="text-gray-300">•</span>
+                        <span>12 min ago</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECONDARY STORIES -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                <!-- Story 1 -->
+                <div class="article-card group">
+                    <img src="https://picsum.photos/id/201/600/340" alt="Finance story" 
+                         class="w-full h-52 object-cover rounded-lg mb-4">
+                    <div class="text-[#003087] text-xs font-bold tracking-widest mb-1">FINANCE</div>
+                    <h3 class="font-serif text-2xl leading-tight font-semibold group-hover:text-[#003087] transition-colors">
+                        Fed Signals Potential Rate Cut as Inflation Cools
+                    </h3>
+                    <p class="text-gray-600 mt-3 line-clamp-3">
+                        Central bankers hint at easing monetary policy amid strong labor market data.
+                    </p>
+                    <div class="mt-4 text-xs text-gray-500">Marcus Chen • 47m ago</div>
+                </div>
+                
+                <!-- Story 2 -->
+                <div class="article-card group">
+                    <img src="https://picsum.photos/id/237/600/340" alt="Politics story" 
+                         class="w-full h-52 object-cover rounded-lg mb-4">
+                    <div class="text-[#003087] text-xs font-bold tracking-widest mb-1">POLITICS</div>
+                    <h3 class="font-serif text-2xl leading-tight font-semibold group-hover:text-[#003087] transition-colors">
+                        Global Trade Talks Stall Over Technology Export Rules
+                    </h3>
+                    <p class="text-gray-600 mt-3 line-clamp-3">
+                        U.S. and EU negotiators fail to reach agreement on semiconductor restrictions.
+                    </p>
+                    <div class="mt-4 text-xs text-gray-500">Priya Patel • 2h ago</div>
+                </div>
+            </div>
+
+            <!-- SECTION: TECHNOLOGY &amp; SCIENCE -->
+            <div class="mb-12">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="section-header text-3xl font-serif font-bold">Technology</h2>
+                    <a href="#" class="text-[#003087] hover:underline text-sm font-medium">More Technology →</a>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Tech cards -->
+                    <div class="article-card">
+                        <img src="https://picsum.photos/id/180/400/240" class="w-full h-40 object-cover rounded" alt="">
+                        <div class="mt-3">
+                            <div class="uppercase text-xs text-orange-600 font-bold">Quantum Computing</div>
+                            <h4 class="font-medium leading-tight mt-1">IBM Unveils 1,000-Qubit Processor</h4>
+                        </div>
+                    </div>
+                    <div class="article-card">
+                        <img src="https://picsum.photos/id/201/400/240" class="w-full h-40 object-cover rounded" alt="">
+                        <div class="mt-3">
+                            <div class="uppercase text-xs text-orange-600 font-bold">AI Ethics</div>
+                            <h4 class="font-medium leading-tight mt-1">EU Passes Landmark AI Regulation</h4>
+                        </div>
+                    </div>
+                    <div class="article-card">
+                        <img src="https://picsum.photos/id/251/400/240" class="w-full h-40 object-cover rounded" alt="">
+                        <div class="mt-3">
+                            <div class="uppercase text-xs text-orange-600 font-bold">Cybersecurity</div>
+                            <h4 class="font-medium leading-tight mt-1">Major Ransomware Attack Hits Supply Chain</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MORE STORIES GRID -->
+            <div class="grid grid-cols-12 gap-8">
+                <!-- Left column -->
+                <div class="col-span-12 md:col-span-7 space-y-10">
+                    <div class="border-b border-gray-200 pb-10">
+                        <div class="flex gap-6">
+                            <div class="flex-1">
+                                <div class="uppercase text-xs tracking-widest text-emerald-700 font-bold">HEALTH</div>
+                                <h3 class="font-serif text-xl font-semibold mt-2 leading-tight">
+                                    New mRNA Therapy Shows Promise Against Aggressive Cancers
+                                </h3>
+                                <p class="text-gray-600 mt-3 text-sm line-clamp-3">
+                                    Clinical trials demonstrate 68% reduction in tumor size in Phase II study.
+                                </p>
+                            </div>
+                            <img src="https://picsum.photos/id/316/280/180" class="w-40 h-28 object-cover rounded" alt="">
+                        </div>
+                    </div>
+
+                    <div class="border-b border-gray-200 pb-10">
+                        <div class="flex gap-6">
+                            <div class="flex-1">
+                                <div class="uppercase text-xs tracking-widest text-purple-700 font-bold">ENTERTAINMENT</div>
+                                <h3 class="font-serif text-xl font-semibold mt-2 leading-tight">
+                                    Box Office Records Shattered by AI-Generated Blockbuster
+                                </h3>
+                                <p class="text-gray-600 mt-3 text-sm line-clamp-3">
+                                    Controversial film sparks debate about creativity and technology.
+                                </p>
+                            </div>
+                            <img src="https://picsum.photos/id/1015/280/180" class="w-40 h-28 object-cover rounded" alt="">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right column in main area -->
+                <div class="col-span-12 md:col-span-5">
+                    <div class="bg-white border border-gray-200 p-6 rounded-xl">
+                        <h3 class="font-bold text-lg mb-5 flex items-center gap-2">
+                            <i class="fa-solid fa-bolt text-amber-500"></i> TRENDING
+                        </h3>
+                        <ol class="space-y-6">
+                            <li class="flex gap-4">
+                                <span class="font-mono text-4xl text-gray-200 font-bold">01</span>
+                                <div>
+                                    <div class="text-xs text-rose-600">SPORTS</div>
+                                    <a href="#" class="hover:text-[#003087]">Champions League Final Ends in Dramatic Penalty Shootout</a>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="font-mono text-4xl text-gray-200 font-bold">02</span>
+                                <div>
+                                    <div class="text-xs text-rose-600">FASHION</div>
+                                    <a href="#" class="hover:text-[#003087]">Sustainability Takes Center Stage at Paris Fashion Week</a>
+                                </div>
+                            </li>
+                            <li class="flex gap-4">
+                                <span class="font-mono text-4xl text-gray-200 font-bold">03</span>
+                                <div>
+                                    <div class="text-xs text-rose-600">WEATHER</div>
+                                    <a href="#" class="hover:text-[#003087]">Historic Heatwave Grips Southern Europe</a>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN / SIDEBAR -->
+        <div class="col-span-12 lg:col-span-4 space-y-8">
+            
+            <!-- AD SPACE -->
+            <div class="bg-gray-100 border border-dashed border-gray-300 h-80 flex items-center justify-center text-gray-400 text-center p-8">
+                <div>
+                    <p class="font-medium">SPONSOR ADVERTISEMENT</p>
+                    <p class="text-xs mt-2">300×600 • Skyscraper</p>
+                </div>
+            </div>
+
+            <!-- MARKETS -->
+            <div class="bg-white border border-gray-200 rounded-xl p-6">
+                <h3 class="font-serif text-xl font-semibold mb-4">Markets Today</h3>
+                <div class="space-y-5 text-sm">
+                    <div class="flex justify-between items-center">
+                        <div>Dow Jones</div>
+                        <div class="text-right">
+                            <div class="font-mono">42,387.45</div>
+                            <div class="text-green-600 text-xs">+312.40 (+0.74%)</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>S&amp;P 500</div>
+                        <div class="text-right">
+                            <div class="font-mono">5,892.10</div>
+                            <div class="text-red-600 text-xs">-12.30 (-0.21%)</div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>NASDAQ</div>
+                        <div class="text-right">
+                            <div class="font-mono">19,012.34</div>
+                            <div class="text-green-600 text-xs">+87.65 (+0.46%)</div>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t text-center text-[#003087] text-sm font-medium cursor-pointer hover:underline">
+                        Full Market Data →
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEATHER WIDGET -->
+            <div class="bg-gradient-to-br from-blue-600 to-indigo-700 text-white rounded-xl p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="text-sm opacity-75">New York, NY</div>
+                        <div class="text-6xl font-light mt-1">68°</div>
+                        <div class="text-xl">Partly Cloudy</div>
+                    </div>
+                    <i class="fa-solid fa-cloud-sun text-7xl opacity-80"></i>
+                </div>
+                <div class="mt-8 grid grid-cols-4 gap-2 text-center text-xs">
+                    <div>Wed<br><span class="font-medium text-lg">71°</span></div>
+                    <div>Thu<br><span class="font-medium text-lg">64°</span></div>
+                    <div>Fri<br><span class="font-medium text-lg">68°</span></div>
+                    <div>Sat<br><span class="font-medium text-lg">59°</span></div>
+                </div>
+            </div>
+
+            <!-- NEWSLETTER -->
+            <div class="bg-white border border-gray-200 rounded-xl p-6">
+                <h3 class="font-semibold text-lg">The Daily Brief</h3>
+                <p class="text-sm text-gray-600 mt-2">Curated tech, finance &amp; policy insights delivered to your inbox every morning.</p>
+                <input type="email" placeholder="Your email" 
+                       class="w-full mt-6 border border-gray-300 rounded-lg px-4 py-3 text-sm">
+                <button class="w-full bg-black text-white py-3 mt-3 font-medium rounded-lg hover:bg-gray-800">SIGN UP FREE</button>
+            </div>
+
+            <!-- MORE STORIES -->
+            <div>
+                <h3 class="font-semibold mb-4 flex items-center gap-2">
+                    <span class="text-[#003087]">IN CASE YOU MISSED IT</span>
+                </h3>
+                <div class="space-y-6 text-sm">
+                    <div class="border-l-2 border-[#003087] pl-4">
+                        <div class="text-gray-500 text-xs">FASHION • 5h ago</div>
+                        <div class="mt-1 font-medium leading-snug">How AI is Revolutionizing Sustainable Fashion Design</div>
+                    </div>
+                    <div class="border-l-2 border-[#003087] pl-4">
+                        <div class="text-gray-500 text-xs">SPORTS • Yesterday</div>
+                        <div class="mt-1 font-medium leading-snug">Olympic Committee Considers eSports as Official Discipline</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 text-sm">
+        <div class="max-w-7xl mx-auto px-6 pt-16 pb-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-8">
+                <div>
+                    <div class="flex items-center gap-3 text-white mb-6">
+                        <div class="w-8 h-8 bg-white text-[#003087] flex items-center justify-center text-3xl font-bold rounded">T</div>
+                        <span class="text-2xl font-serif tracking-tight">TURINGTECH NEWS</span>
+                    </div>
+                    <p class="text-xs leading-relaxed">Independent journalism since 2023.<br>Truth-seeking technology reporting.</p>
+                </div>
+                
+                <div>
+                    <div class="font-medium text-white mb-4">Company</div>
+                    <div class="space-y-2 text-xs">
+                        <div><a href="#" class="hover:text-white">About Us</a></div>
+                        <div><a href="#" class="hover:text-white">Careers</a></div>
+                        <div><a href="#" class="hover:text-white">Press</a></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium text-white mb-4">Sections</div>
+                    <div class="space-y-2 text-xs">
+                        <div><a href="#" class="hover:text-white">Finance</a></div>
+                        <div><a href="#" class="hover:text-white">Technology</a></div>
+                        <div><a href="#" class="hover:text-white">Politics</a></div>
+                        <div><a href="#" class="hover:text-white">Markets</a></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium text-white mb-4">Legal</div>
+                    <div class="space-y-2 text-xs">
+                        <div><a href="#" class="hover:text-white">Privacy Policy</a></div>
+                        <div><a href="#" class="hover:text-white">Terms of Service</a></div>
+                        <div><a href="#" class="hover:text-white">Do Not Sell</a></div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium text-white mb-4">Follow Us</div>
+                    <div class="flex gap-4 text-2xl">
+                        <i class="fa-brands fa-x-twitter hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-linkedin hover:text-white cursor-pointer"></i>
+                    </div>
+                    <div class="mt-8">
+                        <div class="text-xs uppercase tracking-widest">© 2026 Turingtech Media Inc.</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-gray-800 text-[10px] flex flex-col md:flex-row justify-between items-center gap-4">
+                <div>All rights reserved. This is a fictional demo newspaper built as a design template.</div>
+                <div class="flex gap-6">
+                    <span>Accessibility</span>
+                    <span>Contact</span>
+                    <span>Sitemap</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tailwind script already included via CDN
+        console.log('%cTuringtech News Landing Page Ready 🚀\n\nComments added throughout the code for further development.', 
+                    'color: #003087; font-family: monospace');
+        
+        // Simple search focus effect
+        document.getElementById('search').addEventListener('focus', function() {
+            this.parentElement.classList.add('ring-2', 'ring-[#003087]');
+        });
+        
+        document.getElementById('search').addEventListener('blur', function() {
+            this.parentElement.classList.remove('ring-2', 'ring-[#003087]');
+        });
+    </script>
+</body>
+</html>

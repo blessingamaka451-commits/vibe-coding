@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TuringTech News – Finance, Tech, Politics & More</title>
+
+  <!--
+  ════════════════════════════════════════════════════════
+  FONT STACK
+  ─ Display headlines : "Playfair Display" (serif, editorial authority)
+  ─ Subheadings       : "Libre Baskerville" (classic newspaper serif)
+  ─ Body copy         : "Source Serif 4" (readable at small sizes)
+  ─ Labels / UI       : "DM Sans" (clean grotesque for metadata & UI)
+  ════════════════════════════════════════════════════════
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,300&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ================================================================
+       CSS CUSTOM PROPERTIES (Design Tokens)
+       ─ All colours, typography scales, and spacing live here.
+       ─ Change these variables to retheme the entire page instantly.
+       ================================================================ */
+    :root {
+      /* Core palette – WSJ-inspired editorial */
+      --black:        #0A0A0A;
+      --ink:          #1C1C1C;
+      --charcoal:     #2D2D2D;
+      --mid-grey:     #666;
+      --light-grey:   #999;
+      --rule:         #D0C8BC;
+      --rule-dark:    #3A3A3A;
+      --cream:        #FAF7F2;
+      --cream-dark:   #F0EBE3;
+      --white:        #FFFFFF;
+
+      /* Accent colours – one per section category */
+      --accent-news:      #C41230;
+      --accent-finance:   #1A4B8C;
+      --accent-sports:    #2A7A2A;
+      --accent-tech:      #6B21A8;
+      --accent-health:    #B45309;
+      --accent-ent:       #C2185B;
+      --accent-politics:  #C41230;
+      --accent-fashion:   #9D4EDD;
+      --accent-weather:   #0077B6;
+
+      /* Typography */
+      --font-display:  'Playfair Display', Georgia, serif;
+      --font-serif:    'Libre Baskerville', Georgia, serif;
+      --font-body:     'Source Serif 4', Georgia, serif;
+      --font-ui:       'DM Sans', system-ui, sans-serif;
+
+      /* Spacing scale */
+      --sp-xs:  4px;
+      --sp-sm:  8px;
+      --sp-md:  16px;
+      --sp-lg:  24px;
+      --sp-xl:  40px;
+      --sp-2xl: 64px;
+
+      /* Layout */
+      --max-w:        1340px;
+      --col-gap:      24px;
+      --rule-weight:  1px;
+    }
+
+    /* ================================================================
+       GLOBAL RESET & BASE STYLES
+       ================================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent-news); }
+    img { display: block; width: 100%; height: auto; }
+    ul { list-style: none; }
+
+    .rule          { border: none; border-top: var(--rule-weight) solid var(--rule); }
+    .rule--dark    { border-top-color: var(--rule-dark); }
+    .rule--thick   { border-top-width: 3px; }
+    .rule--accent  { border-top-width: 3px; border-top-color: var(--accent-news); }
+
+    .section-tag {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--accent-news);
+      display: inline-block;
+      padding: 2px 8px;
+      margin-bottom: var(--sp-sm);
+    }
+
+    .byline {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--mid-grey);
+      margin-top: var(--sp-xs);
+    }
+    .byline strong { color: var(--charcoal); }
+
+    .kicker {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: var(--sp-xs);
+    }
+
+    .dek {
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-style: italic;
+      color: var(--mid-grey);
+      line-height: 1.55;
+      margin-top: 6px;
+    }
+
+    /* ================================================================
+       UTILITY NAV BAR
+       ================================================================ */
+    .utility-bar {
+      background: var(--black);
+      color: #aaa;
+      font-family: var(--font-ui);
+      font-size: 11.5px;
+      padding: 6px var(--sp-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-md);
+    }
+    .utility-bar__date { white-space: nowrap; color: #ccc; }
+    .utility-bar__ticker {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    .utility-bar__ticker-inner {
+      display: flex;
+      gap: 40px;
+      white-space: nowrap;
+      animation: ticker-scroll 35s linear infinite;
+    }
+    .utility-bar__ticker-inner span { color: #ddd; }
+    .utility-bar__ticker-inner span em { color: #FF4444; font-style: normal; font-weight: 600; }
+    @keyframes ticker-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .utility-bar__actions { display: flex; gap: var(--sp-md); align-items: center; white-space: nowrap; }
+    .utility-bar__actions a { color: #ccc; transition: color 0.15s; font-weight: 500; }
+    .utility-bar__actions a:hover { color: var(--white); }
+    .utility-bar__subscribe-btn {
+      background: var(--accent-news);
+      color: var(--white) !important;
+      padding: 4px 12px;
+      font-weight: 700;
+      transition: opacity 0.15s !important;
+    }
+    .utility-bar__subscribe-btn:hover { opacity: .85; }
+
+    /* ================================================================
+       AD SLOTS
+       ================================================================ */
+    .ad-leaderboard {
+      background: var(--cream-dark);
+      border-bottom: var(--rule-weight) solid var(--rule);
+      border-top: var(--rule-weight) solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-sm) var(--sp-xl);
+    }
+    .ad-placeholder {
+      width: 100%;
+      max-width: 970px;
+      height: 90px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #e8e0d4, #e8e0d4 8px,
+        #ded6ca 8px, #ded6ca 16px
+      );
+      border: 1px dashed #bbb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ad-placeholder span {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--mid-grey);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .ad-placeholder small { font-family: var(--font-ui); font-size: 10px; color: var(--light-grey); }
+    .ad-placeholder--rect { width: 100%; height: 250px; }
+
+    /* ================================================================
+       MASTHEAD
+       ================================================================ */
+    .masthead {
+      background: var(--white);
+      border-bottom: 3px solid var(--black);
+      padding: var(--sp-lg) var(--sp-xl) 0;
+    }
+    .masthead__inner { max-width: var(--max-w); margin: 0 auto; }
+    .masthead__top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding-bottom: var(--sp-md);
+      border-bottom: var(--rule-weight) solid var(--rule);
+    }
+    .masthead__left { font-family: var(--font-ui); font-size: 11px; color: var(--mid-grey); line-height: 1.5; }
+    .masthead__logo { text-align: center; }
+    .masthead__logo-name {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4.5vw, 60px);
+      font-weight: 900;
+      color: var(--black);
+      letter-spacing: -1px;
+      line-height: 1;
+    }
+    .masthead__logo-name span { color: var(--accent-news); }
+    .masthead__logo-tagline {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      color: var(--mid-grey);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .masthead__right { display: flex; justify-content: flex-end; align-items: center; gap: var(--sp-md); }
+    .masthead__search {
+      display: flex;
+      align-items: center;
+      border: var(--rule-weight) solid var(--rule);
+      padding: 6px 12px;
+      gap: 8px;
+      background: var(--cream);
+    }
+    .masthead__search input {
+      border: none; background: transparent;
+      font-family: var(--font-ui); font-size: 13px;
+      outline: none; width: 160px; color: var(--ink);
+    }
+    .masthead__search input::placeholder { color: var(--light-grey); }
+    .masthead__search button { border: none; background: none; cursor: pointer; color: var(--mid-grey); font-size: 14px; }
+
+    .section-nav {
+      display: flex; align-items: center;
+      overflow-x: auto; scrollbar-width: none;
+      gap: 0; margin-top: var(--sp-md);
+    }
+    .section-nav::-webkit-scrollbar { display: none; }
+    .section-nav__item {
+      font-family: var(--font-ui); font-size: 12.5px; font-weight: 600;
+      letter-spacing: 0.5px; color: var(--charcoal);
+      padding: 10px 18px; white-space: nowrap;
+      border-top: 3px solid transparent;
+      transition: color 0.15s, border-color 0.15s;
+      cursor: pointer; display: block;
+    }
+    .section-nav__item:hover, .section-nav__item.active { color: var(--black); border-top-color: var(--black); }
+    .section-nav__item[data-section="finance"]:hover  { border-top-color: var(--accent-finance); color: var(--accent-finance); }
+    .section-nav__item[data-section="sports"]:hover   { border-top-color: var(--accent-sports);  color: var(--accent-sports); }
+    .section-nav__item[data-section="tech"]:hover     { border-top-color: var(--accent-tech);    color: var(--accent-tech); }
+    .section-nav__item[data-section="health"]:hover   { border-top-color: var(--accent-health);  color: var(--accent-health); }
+    .section-nav__item[data-section="ent"]:hover      { border-top-color: var(--accent-ent);     color: var(--accent-ent); }
+    .section-nav__item[data-section="politics"]:hover { border-top-color: var(--accent-politics);color: var(--accent-politics); }
+    .section-nav__item[data-section="fashion"]:hover  { border-top-color: var(--accent-fashion); color: var(--accent-fashion); }
+    .section-nav__item[data-section="weather"]:hover  { border-top-color: var(--accent-weather); color: var(--accent-weather); }
+    .section-nav__separator { width: 1px; height: 16px; background: var(--rule); flex-shrink: 0; }
+
+    /* ================================================================
+       BREAKING NEWS BANNER
+       ================================================================ */
+    .breaking-banner {
+      background: var(--accent-news); color: var(--white);
+      font-family: var(--font-ui); font-size: 12.5px; font-weight: 600;
+      display: flex; align-items: center;
+      padding: 8px var(--sp-xl); gap: var(--sp-md);
+    }
+    .breaking-banner__label {
+      background: var(--white); color: var(--accent-news);
+      font-size: 10px; font-weight: 800; letter-spacing: 2px;
+      text-transform: uppercase; padding: 2px 8px; flex-shrink: 0;
+    }
+    .breaking-banner__text { flex: 1; }
+    .breaking-banner__close {
+      cursor: pointer; font-size: 16px; opacity: .7;
+      flex-shrink: 0; background: none; border: none; color: white;
+    }
+    .breaking-banner__close:hover { opacity: 1; }
+
+    /* ================================================================
+       MARKETS BAR
+       ================================================================ */
+    .markets-bar {
+      background: var(--ink); color: var(--white);
+      font-family: var(--font-ui); font-size: 12px;
+      padding: 8px var(--sp-xl);
+      display: flex; align-items: center; gap: var(--sp-xl);
+      overflow-x: auto; scrollbar-width: none;
+    }
+    .markets-bar::-webkit-scrollbar { display: none; }
+    .markets-bar__label {
+      font-size: 10px; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: #888; flex-shrink: 0;
+    }
+    .market-item { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .market-item__name { color: #ccc; font-weight: 500; }
+    .market-item__price { font-weight: 700; }
+    .market-item__change { font-size: 11px; }
+    .up   { color: #4CAF50; }
+    .down { color: #F44336; }
+
+    /* ================================================================
+       PAGE LAYOUT
+       ================================================================ */
+    .page-wrapper { max-width: var(--max-w); margin: 0 auto; padding: var(--sp-xl); }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr 260px;
+      gap: var(--col-gap);
+      padding-bottom: var(--sp-xl);
+      border-bottom: var(--rule-weight) solid var(--rule);
+    }
+
+    /* ================================================================
+       SIDEBAR
+       ================================================================ */
+    .sidebar { display: flex; flex-direction: column; gap: var(--sp-lg); }
+    .sidebar__section-title {
+      font-family: var(--font-ui); font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; color: var(--mid-grey);
+      padding-bottom: var(--sp-sm); border-bottom: 3px solid var(--black);
+      margin-bottom: var(--sp-sm);
+    }
+    .story-list { display: flex; flex-direction: column; }
+    .story-list__item {
+      padding: 12px 0; border-bottom: var(--rule-weight) solid var(--rule);
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .story-list__item:last-child { border-bottom: none; }
+    .story-list__headline {
+      font-family: var(--font-serif); font-size: 14px; font-weight: 700;
+      line-height: 1.35; color: var(--ink); transition: color 0.15s; cursor: pointer;
+    }
+    .story-list__headline:hover { color: var(--accent-news); }
+    .ad-sidebar { width: 100%; }
+
+    /* ================================================================
+       HERO MAIN / LEAD STORY
+       ================================================================ */
+    .hero-main { display: flex; flex-direction: column; gap: var(--sp-lg); }
+    .lead-story__img-wrap { position: relative; overflow: hidden; margin-bottom: var(--sp-md); }
+    .lead-story__img { width: 100%; height: 380px; object-fit: cover; transition: transform 0.4s ease; }
+    .lead-story__img-wrap:hover .lead-story__img { transform: scale(1.02); }
+    .lead-story__img-caption { font-family: var(--font-ui); font-size: 10.5px; color: var(--light-grey); margin-top: 6px; font-style: italic; }
+    .lead-story__headline {
+      font-family: var(--font-display); font-size: clamp(24px, 3vw, 36px);
+      font-weight: 700; line-height: 1.2; color: var(--black);
+      margin-bottom: 8px; cursor: pointer; transition: color 0.15s; display: block;
+    }
+    .lead-story__headline:hover { color: var(--accent-news); }
+    .lead-story__subhead {
+      font-family: var(--font-body); font-size: 16px; font-style: italic;
+      color: var(--mid-grey); line-height: 1.5; margin-bottom: 10px;
+    }
+    .secondary-stories {
+      display: grid; grid-template-columns: 1fr 1fr; gap: var(--col-gap);
+      padding-top: var(--sp-md); border-top: var(--rule-weight) solid var(--rule);
+    }
+    .secondary-story__img { width: 100%; height: 140px; object-fit: cover; margin-bottom: 8px; }
+    .secondary-story__headline {
+      font-family: var(--font-serif); font-size: 16px; font-weight: 700;
+      line-height: 1.3; cursor: pointer; transition: color 0.15s; display: block;
+    }
+    .secondary-story__headline:hover { color: var(--accent-news); }
+
+    /* ================================================================
+       WEATHER WIDGET
+       ================================================================ */
+    .weather-widget { background: var(--accent-weather); color: var(--white); padding: var(--sp-md); margin-bottom: var(--sp-md); }
+    .weather-widget__city { font-family: var(--font-ui); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .75; margin-bottom: 4px; }
+    .weather-widget__temp { font-family: var(--font-display); font-size: 48px; font-weight: 700; line-height: 1; }
+    .weather-widget__condition { font-family: var(--font-body); font-size: 14px; font-style: italic; opacity: .85; margin-top: 4px; }
+    .weather-widget__row { display: flex; gap: var(--sp-md); margin-top: var(--sp-sm); font-family: var(--font-ui); font-size: 12px; opacity: .8; }
+    .weather-widget__forecast { display: flex; gap: var(--sp-sm); margin-top: var(--sp-md); padding-top: var(--sp-sm); border-top: 1px solid rgba(255,255,255,0.3); }
+    .weather-forecast-day { flex: 1; text-align: center; font-family: var(--font-ui); font-size: 11px; }
+    .weather-forecast-day__name { opacity: .7; margin-bottom: 2px; }
+    .weather-forecast-day__icon { font-size: 18px; margin: 2px 0; }
+    .weather-forecast-day__temp { font-weight: 700; }
+
+    /* ================================================================
+       SECTION ROWS & CARDS
+       ================================================================ */
+    .sections-grid { display: flex; flex-direction: column; gap: var(--sp-xl); padding-top: var(--sp-xl); }
+    .section-row__header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: var(--sp-md); padding-bottom: var(--sp-sm); border-bottom: 3px solid var(--black);
+    }
+    .section-row__title { font-family: var(--font-ui); font-size: 13px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+    .section-row__more { font-family: var(--font-ui); font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--mid-grey); transition: color 0.15s; }
+    .section-row__more:hover { color: var(--accent-news); }
+    .cards-grid { display: grid; gap: var(--col-gap); }
+    .cards-grid--4     { grid-template-columns: repeat(4, 1fr); }
+    .cards-grid--3     { grid-template-columns: repeat(3, 1fr); }
+    .cards-grid--4plus { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    .story-card { display: flex; flex-direction: column; gap: 8px; }
+    .story-card--bordered { border-left: var(--rule-weight) solid var(--rule); padding-left: var(--col-gap); }
+    .story-card__img { width: 100%; height: 170px; object-fit: cover; transition: opacity 0.2s; }
+    .story-card__img:hover { opacity: .9; }
+    .story-card__headline {
+      font-family: var(--font-serif); font-size: 15px; font-weight: 700;
+      line-height: 1.35; cursor: pointer; transition: color 0.15s; display: block;
+    }
+    .story-card__headline:hover { color: var(--accent-news); }
+    .story-card__dek { font-family: var(--font-body); font-size: 13px; color: var(--mid-grey); line-height: 1.5; font-style: italic; }
+
+    /* ================================================================
+       DUAL PANEL
+       ================================================================ */
+    .dual-panel {
+      display: grid; grid-template-columns: 1fr 1px 1fr; gap: var(--col-gap);
+      padding: var(--sp-xl) 0;
+      border-top: var(--rule-weight) solid var(--rule);
+      border-bottom: var(--rule-weight) solid var(--rule);
+    }
+    .dual-panel__divider { background: var(--rule); width: 1px; }
+
+    /* ================================================================
+       TRIPLE LAYOUT
+       ================================================================ */
+    .triple-layout { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--col-gap); }
+
+    /* ================================================================
+       PULL QUOTE
+       ================================================================ */
+    .pull-quote {
+      border-left: 4px solid var(--accent-news);
+      padding: var(--sp-sm) var(--sp-md); margin: var(--sp-md) 0;
+      font-family: var(--font-display); font-size: 17px; font-style: italic;
+      color: var(--charcoal); line-height: 1.4;
+    }
+
+    /* ================================================================
+       OPINION ROW
+       ================================================================ */
+    .opinion-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--col-gap); }
+    .opinion-card { padding: var(--sp-md) 0; border-top: 3px solid var(--black); display: flex; flex-direction: column; gap: 8px; }
+    .opinion-card__author-row { display: flex; align-items: center; gap: 10px; }
+    .opinion-card__avatar {
+      width: 40px; height: 40px; border-radius: 50%; object-fit: cover;
+      background: var(--cream-dark); flex-shrink: 0; font-size: 20px;
+      display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .opinion-card__author-name { font-family: var(--font-ui); font-size: 12px; font-weight: 700; color: var(--charcoal); }
+    .opinion-card__author-title { font-family: var(--font-ui); font-size: 11px; color: var(--light-grey); }
+    .opinion-card__headline { font-family: var(--font-display); font-size: 15px; font-style: italic; line-height: 1.35; cursor: pointer; transition: color 0.15s; display: block; }
+    .opinion-card__headline:hover { color: var(--accent-news); }
+
+    /* ================================================================
+       NEWSLETTER BAND
+       ================================================================ */
+    .newsletter-band {
+      background: var(--cream-dark);
+      border-top: 3px solid var(--black); border-bottom: var(--rule-weight) solid var(--rule);
+      padding: var(--sp-xl);
+      display: grid; grid-template-columns: 1fr auto; gap: var(--sp-xl); align-items: center;
+    }
+    .newsletter-band__heading { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+    .newsletter-band__sub { font-family: var(--font-ui); font-size: 13px; color: var(--mid-grey); }
+    .newsletter-band__form { display: flex; gap: 0; }
+    .newsletter-band__input {
+      padding: 12px 16px; font-family: var(--font-ui); font-size: 14px;
+      border: 1.5px solid var(--rule); border-right: none; outline: none;
+      width: 280px; background: var(--white); color: var(--ink);
+    }
+    .newsletter-band__input:focus { border-color: var(--black); }
+    .newsletter-band__btn {
+      padding: 12px 24px; background: var(--black); color: var(--white);
+      font-family: var(--font-ui); font-size: 13px; font-weight: 700;
+      letter-spacing: 1px; text-transform: uppercase; border: none; cursor: pointer; transition: background 0.15s;
+    }
+    .newsletter-band__btn:hover { background: var(--accent-news); }
+
+    /* ================================================================
+       MISC UTILITIES
+       ================================================================ */
+    .tag {
+      display: inline-block; font-family: var(--font-ui); font-size: 10px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px;
+      border: var(--rule-weight) solid var(--rule); color: var(--mid-grey);
+      margin-right: 4px; transition: border-color 0.15s, color 0.15s;
+    }
+    .tag:hover { border-color: var(--accent-news); color: var(--accent-news); }
+    .read-more {
+      font-family: var(--font-ui); font-size: 11.5px; font-weight: 700;
+      letter-spacing: 0.5px; color: var(--accent-news);
+      border-bottom: var(--rule-weight) solid transparent; transition: border-color 0.15s;
+    }
+    .read-more:hover { border-bottom-color: var(--accent-news); color: var(--accent-news); }
+
+    /* ================================================================
+       FOOTER
+       ================================================================ */
+    footer { background: var(--black); color: var(--white); padding: var(--sp-2xl) var(--sp-xl) var(--sp-lg); }
+    .footer__inner { max-width: var(--max-w); margin: 0 auto; }
+    .footer__brand { text-align: center; padding-bottom: var(--sp-xl); border-bottom: var(--rule-weight) solid var(--rule-dark); margin-bottom: var(--sp-xl); }
+    .footer__brand-name { font-family: var(--font-display); font-size: 36px; font-weight: 900; letter-spacing: -0.5px; }
+    .footer__brand-name span { color: var(--accent-news); }
+    .footer__brand-tagline { font-family: var(--font-ui); font-size: 12px; color: #666; letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; }
+    .footer__social { display: flex; justify-content: center; gap: var(--sp-md); margin-top: var(--sp-lg); }
+    .footer__social-link {
+      width: 38px; height: 38px; border: var(--rule-weight) solid #333; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; color: #aaa; transition: color 0.15s, border-color 0.15s;
+    }
+    .footer__social-link:hover { color: var(--white); border-color: var(--white); }
+    .footer__columns { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--col-gap); padding-bottom: var(--sp-xl); border-bottom: var(--rule-weight) solid var(--rule-dark); }
+    .footer__col-title { font-family: var(--font-ui); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: #777; margin-bottom: var(--sp-md); padding-bottom: var(--sp-sm); border-bottom: var(--rule-weight) solid #2a2a2a; }
+    .footer__col ul { display: flex; flex-direction: column; gap: 9px; }
+    .footer__col ul li a { font-family: var(--font-ui); font-size: 13px; color: #aaa; transition: color 0.15s; }
+    .footer__col ul li a:hover { color: var(--white); }
+    .footer__legal { padding-top: var(--sp-lg); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--sp-md); }
+    .footer__legal-text { font-family: var(--font-ui); font-size: 11px; color: #555; line-height: 1.6; }
+    .footer__legal-links { display: flex; gap: var(--sp-md); flex-wrap: wrap; }
+    .footer__legal-links a { font-family: var(--font-ui); font-size: 11px; color: #555; transition: color 0.15s; }
+    .footer__legal-links a:hover { color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <!-- ══ UTILITY BAR ══ -->
+  <div class="utility-bar">
+    <span class="utility-bar__date" id="live-date">Tuesday, May 12, 2026</span>
+    <div class="utility-bar__ticker">
+      <div class="utility-bar__ticker-inner">
+        <span><em>BREAKING:</em> Global AI Summit concludes in Geneva with landmark safety accord</span>
+        <span>DOW JONES ▲ 0.83% &nbsp;|&nbsp; S&amp;P 500 ▲ 0.61% &nbsp;|&nbsp; NASDAQ ▲ 1.14%</span>
+        <span>Nigeria's inflation rate dips to 22.3% for April 2026 — NBS report</span>
+        <span>Manchester City win the Champions League title in dramatic penalty shootout</span>
+        <span>WHO declares end to 2025 respiratory virus outbreak in Southeast Asia</span>
+        <span>TuringOS 3.0 redefines enterprise AI with autonomous agent workflows</span>
+        <!-- duplicate for seamless loop -->
+        <span><em>BREAKING:</em> Global AI Summit concludes in Geneva with landmark safety accord</span>
+        <span>DOW JONES ▲ 0.83% &nbsp;|&nbsp; S&amp;P 500 ▲ 0.61% &nbsp;|&nbsp; NASDAQ ▲ 1.14%</span>
+        <span>Nigeria's inflation rate dips to 22.3% for April 2026 — NBS report</span>
+        <span>Manchester City win the Champions League title in dramatic penalty shootout</span>
+      </div>
+    </div>
+    <div class="utility-bar__actions">
+      <a href="#">Sign In</a>
+      <span style="color:#333">|</span>
+      <a href="#" class="utility-bar__subscribe-btn">Subscribe</a>
+    </div>
+  </div>
+
+  <!-- ══ LEADERBOARD AD SLOT (970×90) ══ -->
+  <div class="ad-leaderboard">
+    <div class="ad-placeholder">
+      <span>Advertisement</span>
+      <small>970 × 90 — Leaderboard · Insert Ad Tag Here</small>
+    </div>
+  </div>
+
+  <!-- ══ MASTHEAD ══ -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <div class="masthead__top">
+        <div class="masthead__left">
+          <strong>West Africa Edition</strong><br />
+          Vol. 8 &nbsp;·&nbsp; No. 142<br />
+          Port Harcourt, Nigeria
+        </div>
+        <div class="masthead__logo">
+          <div class="masthead__logo-name">TuringTech <span>News</span></div>
+          <div class="masthead__logo-tagline">Intelligence · Technology · Truth</div>
+        </div>
+        <div class="masthead__right">
+          <div class="masthead__search">
+            <input type="text" placeholder="Search articles, topics…" />
+            <button aria-label="Search"><i class="fa fa-search"></i></button>
+          </div>
+          <a href="#" style="color:var(--mid-grey); font-size:18px"><i class="fa fa-bookmark"></i></a>
+          <a href="#" style="color:var(--mid-grey); font-size:18px"><i class="fa fa-bars"></i></a>
+        </div>
+      </div>
+
+      <!-- Section navigation -->
+      <nav class="section-nav" aria-label="Section Navigation">
+        <a class="section-nav__item active" href="#">Home</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="finance">Finance</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="sports">Sports</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="tech">Technology</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="health">Health</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="ent">Entertainment</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="politics">Politics</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="fashion">Fashion</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#" data-section="weather">Weather</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#">Opinion</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#">Video</a>
+        <div class="section-nav__separator"></div>
+        <a class="section-nav__item" href="#">Podcasts</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ══ BREAKING NEWS BANNER ══ -->
+  <div class="breaking-banner" id="breakingBanner">
+    <span class="breaking-banner__label">Breaking</span>
+    <span class="breaking-banner__text">
+      Global AI Safety Summit in Geneva ends with 47 nations signing the landmark Turing Accord on autonomous systems regulation —
+      <a href="#" style="color:#fff; text-decoration:underline">Read full coverage →</a>
+    </span>
+    <button class="breaking-banner__close" onclick="document.getElementById('breakingBanner').style.display='none'" aria-label="Close">✕</button>
+  </div>
+
+  <!-- ══ MARKETS BAR ══ -->
+  <div class="markets-bar" aria-label="Market Data">
+    <span class="markets-bar__label">Markets</span>
+    <div class="market-item"><span class="market-item__name">DOW</span><span class="market-item__price">41,204.05</span><span class="market-item__change up">▲ 342.18 (+0.84%)</span></div>
+    <div class="market-item"><span class="market-item__name">S&amp;P 500</span><span class="market-item__price">5,631.22</span><span class="market-item__change up">▲ 34.47 (+0.62%)</span></div>
+    <div class="market-item"><span class="market-item__name">NASDAQ</span><span class="market-item__price">17,890.78</span><span class="market-item__change up">▲ 198.02 (+1.12%)</span></div>
+    <div class="market-item"><span class="market-item__name">FTSE 100</span><span class="market-item__price">8,104.32</span><span class="market-item__change down">▼ 22.11 (−0.27%)</span></div>
+    <div class="market-item"><span class="market-item__name">NGX All-Share</span><span class="market-item__price">99,418.30</span><span class="market-item__change up">▲ 1,202.44 (+1.22%)</span></div>
+    <div class="market-item"><span class="market-item__name">BTC/USD</span><span class="market-item__price">94,210.00</span><span class="market-item__change up">▲ 1,408.50 (+1.52%)</span></div>
+    <div class="market-item"><span class="market-item__name">USD/NGN</span><span class="market-item__price">1,598.50</span><span class="market-item__change down">▼ 4.20 (−0.26%)</span></div>
+    <div class="market-item"><span class="market-item__name">GOLD</span><span class="market-item__price">$3,412.80</span><span class="market-item__change up">▲ 18.40 (+0.54%)</span></div>
+    <div class="market-item"><span class="market-item__name">OIL (Brent)</span><span class="market-item__price">$84.12</span><span class="market-item__change down">▼ 0.78 (−0.92%)</span></div>
+  </div>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <main>
+    <div class="page-wrapper">
+
+      <!-- HERO THREE-COLUMN LAYOUT -->
+      <section class="hero-layout" aria-label="Top Stories">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar" aria-label="Top Stories Sidebar">
+          <div>
+            <div class="sidebar__section-title">Top Stories</div>
+            <ul class="story-list">
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-politics)">Politics</span>
+                <a class="story-list__headline" href="#">Senate passes landmark data sovereignty bill after months of gridlock</a>
+                <span class="byline">By <strong>Adaeze Okoro</strong> · 3h ago</span>
+              </li>
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-finance)">Finance</span>
+                <a class="story-list__headline" href="#">Central Bank holds rates steady as inflation edges downward for third month</a>
+                <span class="byline">By <strong>Emeka Nnaji</strong> · 5h ago</span>
+              </li>
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-sports)">Sports</span>
+                <a class="story-list__headline" href="#">Super Eagles secure World Cup 2026 qualifying berth with 2–0 victory</a>
+                <span class="byline">By <strong>Chukwuemeka Bello</strong> · 6h ago</span>
+              </li>
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-health)">Health</span>
+                <a class="story-list__headline" href="#">New study links ultra-processed food consumption to accelerated cognitive decline</a>
+                <span class="byline">By <strong>Dr. Sola Adeyemi</strong> · 8h ago</span>
+              </li>
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-tech)">Tech</span>
+                <a class="story-list__headline" href="#">Open-source foundation releases TuringOS 3.0 with autonomous agent framework</a>
+                <span class="byline">By <strong>Yemi Adesanya</strong> · 10h ago</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Left Ad: 300×250 -->
+          <div class="ad-sidebar">
+            <div style="font-family:var(--font-ui);font-size:9px;color:var(--light-grey);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Advertisement</div>
+            <div class="ad-placeholder ad-placeholder--rect">
+              <span>Advertisement</span>
+              <small>300 × 250 · Medium Rectangle</small>
+              <small style="margin-top:4px;">Insert Ad Tag Here</small>
+            </div>
+          </div>
+        </aside>
+
+        <!-- CENTRE: Lead + Secondary Stories -->
+        <section class="hero-main" aria-label="Lead Story">
+          <article class="lead-story">
+            <span class="section-tag">World</span>
+            <div class="lead-story__img-wrap">
+              <img class="lead-story__img"
+                src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800&h=400&fit=crop&auto=format"
+                alt="Global summit delegates at conference hall" loading="eager" />
+              <p class="lead-story__img-caption">World leaders gather for the 2026 Global AI Safety Summit in Geneva. — Photo: Reuters</p>
+            </div>
+            <a class="lead-story__headline" href="#">
+              47 Nations Sign the Turing Accord: A New Global Framework for Artificial Intelligence Governance
+            </a>
+            <p class="lead-story__subhead">
+              The landmark agreement, brokered after three days of intense negotiations, establishes binding safety standards for autonomous AI systems deployed in critical infrastructure.
+            </p>
+            <span class="byline">By <strong>Ngozi Eze</strong> and <strong>Marcus Holloway</strong> &nbsp;·&nbsp; World Desk &nbsp;·&nbsp; 1h ago</span>
+            <div style="margin-top:10px;">
+              <span class="tag">AI Policy</span>
+              <span class="tag">Geneva</span>
+              <span class="tag">Tech Regulation</span>
+              <a class="read-more" href="#">Continue Reading →</a>
+            </div>
+          </article>
+
+          <div class="secondary-stories">
+            <article class="secondary-story">
+              <img class="secondary-story__img"
+                src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=200&fit=crop&auto=format"
+                alt="Stock market trading floor" loading="lazy" />
+              <span class="kicker" style="color:var(--accent-finance)">Finance</span>
+              <a class="secondary-story__headline" href="#">African Fintech Sector Attracts Record $8.4 Billion in FDI in Q1 2026</a>
+              <p class="dek">Investor confidence surges as Nigeria, Kenya, and Egypt lead continent-wide regulatory reforms.</p>
+              <span class="byline">By <strong>Femi Adewale</strong> · 2h ago</span>
+            </article>
+            <article class="secondary-story">
+              <img class="secondary-story__img"
+                src="https://images.unsplash.com/photo-1532649842991-9d71a1b44dc2?w=400&h=200&fit=crop&auto=format"
+                alt="Medical researchers in laboratory" loading="lazy" />
+              <span class="kicker" style="color:var(--accent-health)">Health</span>
+              <a class="secondary-story__headline" href="#">WHO Approves mRNA Malaria Vaccine; Mass Rollout Begins Across Sub-Saharan Africa</a>
+              <p class="dek">The vaccine shows 89% efficacy; Nigeria to receive first 12 million doses by June.</p>
+              <span class="byline">By <strong>Dr. Amaka Obi</strong> · 4h ago</span>
+            </article>
+          </div>
+        </section>
+
+        <!-- RIGHT SIDEBAR -->
+        <aside class="sidebar" aria-label="Right Sidebar">
+          <!-- Weather Widget -->
+          <div class="weather-widget">
+            <div class="weather-widget__city">📍 Port Harcourt, NG</div>
+            <div class="weather-widget__temp">31°C</div>
+            <div class="weather-widget__condition">Partly Cloudy · Humid</div>
+            <div class="weather-widget__row">
+              <span>💧 Humidity: 82%</span>
+              <span>🌬 Wind: 14 km/h</span>
+            </div>
+            <div class="weather-widget__forecast">
+              <div class="weather-forecast-day"><div class="weather-forecast-day__name">Wed</div><div class="weather-forecast-day__icon">🌦</div><div class="weather-forecast-day__temp">30°</div></div>
+              <div class="weather-forecast-day"><div class="weather-forecast-day__name">Thu</div><div class="weather-forecast-day__icon">⛅</div><div class="weather-forecast-day__temp">32°</div></div>
+              <div class="weather-forecast-day"><div class="weather-forecast-day__name">Fri</div><div class="weather-forecast-day__icon">🌧</div><div class="weather-forecast-day__temp">27°</div></div>
+              <div class="weather-forecast-day"><div class="weather-forecast-day__name">Sat</div><div class="weather-forecast-day__icon">☀️</div><div class="weather-forecast-day__temp">33°</div></div>
+              <div class="weather-forecast-day"><div class="weather-forecast-day__name">Sun</div><div class="weather-forecast-day__icon">🌤</div><div class="weather-forecast-day__temp">31°</div></div>
+            </div>
+          </div>
+
+          <!-- Must Read -->
+          <div>
+            <div class="sidebar__section-title">Must Read Today</div>
+            <ul class="story-list">
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-ent)">Entertainment</span>
+                <a class="story-list__headline" href="#">Nollywood's "Echoes of Lagos" breaks streaming record with 40M views in first week</a>
+                <span class="byline">5h ago</span>
+              </li>
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-fashion)">Fashion</span>
+                <a class="story-list__headline" href="#">Lagos Fashion Week 2026 crowns Adire as the fabric of the decade</a>
+                <span class="byline">7h ago</span>
+              </li>
+              <li class="story-list__item">
+                <span class="kicker" style="color:var(--accent-sports)">Sports</span>
+                <a class="story-list__headline" href="#">Tobi Amusan shatters 100m hurdles world record at Diamond League Berlin</a>
+                <span class="byline">9h ago</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Ad: 300×250 -->
+          <div class="ad-sidebar">
+            <div style="font-family:var(--font-ui);font-size:9px;color:var(--light-grey);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Advertisement</div>
+            <div class="ad-placeholder ad-placeholder--rect">
+              <span>Advertisement</span>
+              <small>300 × 250 · Medium Rectangle</small>
+              <small style="margin-top:4px;">Insert Ad Tag Here</small>
+            </div>
+          </div>
+        </aside>
+
+      </section><!-- /hero-layout -->
+
+
+      <!-- DUAL PANEL: FINANCE | SPORTS -->
+      <div class="dual-panel">
+        <section aria-labelledby="finance-heading">
+          <div class="section-row__header">
+            <h2 class="section-row__title" id="finance-heading" style="color:var(--accent-finance);">Finance &amp; Markets</h2>
+            <a class="section-row__more" href="#">More Finance →</a>
+          </div>
+          <div class="cards-grid cards-grid--3">
+            <article class="story-card">
+              <img class="story-card__img" src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=220&fit=crop&auto=format" alt="Markets" loading="lazy" />
+              <span class="kicker" style="color:var(--accent-finance)">Markets</span>
+              <a class="story-card__headline" href="#">NGX Exchange hits 100,000 points milestone as foreign flows accelerate into equities</a>
+              <p class="story-card__dek">Analysts cite improved regulatory clarity and naira stabilisation as key drivers.</p>
+              <span class="byline">By <strong>Chidi Okonkwo</strong> · 1h ago</span>
+            </article>
+            <article class="story-card story-card--bordered">
+              <span class="kicker" style="color:var(--accent-finance)">Banking</span>
+              <a class="story-card__headline" href="#">Access Bank completes $1.2B acquisition of South African retail lender Standard Direct</a>
+              <p class="story-card__dek">The deal marks the largest African banking merger in 2026, extending Access's footprint to 24 countries.</p>
+              <span class="byline">By <strong>Tolu Adeyemi</strong> · 3h ago</span>
+            </article>
+            <article class="story-card story-card--bordered">
+              <span class="kicker" style="color:var(--accent-finance)">Crypto</span>
+              <a class="story-card__headline" href="#">Bitcoin crosses $95,000 as institutional ETF inflows reach two-year high</a>
+              <p class="story-card__dek">Spot Bitcoin ETFs recorded $1.8B in net inflows this week, the highest since March 2024.</p>
+              <span class="byline">By <strong>Kelechi Nwosu</strong> · 4h ago</span>
+            </article>
+          </div>
+          <div class="pull-quote" style="margin-top:var(--sp-lg); border-left-color:var(--accent-finance);">
+            "The Naira's 14% appreciation year-to-date is fundamentally rewriting the investment thesis for West Africa."
+            <br /><small style="font-size:13px; font-style:normal; color:var(--light-grey);">— Adewale Bankole, Chief Economist, Pan-African Capital</small>
+          </div>
+        </section>
+
+        <div class="dual-panel__divider"></div>
+
+        <section aria-labelledby="sports-heading">
+          <div class="section-row__header">
+            <h2 class="section-row__title" id="sports-heading" style="color:var(--accent-sports);">Sports</h2>
+            <a class="section-row__more" href="#">More Sports →</a>
+          </div>
+          <div class="cards-grid cards-grid--3">
+            <article class="story-card">
+              <img class="story-card__img" src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=400&h=220&fit=crop&auto=format" alt="Football" loading="lazy" />
+              <span class="kicker" style="color:var(--accent-sports)">Football</span>
+              <a class="story-card__headline" href="#">Super Eagles seal World Cup 2026 qualification with commanding 2–0 win over Algeria</a>
+              <p class="story-card__dek">Victor Osimhen's brace proved decisive as Nigeria booked their place in North America.</p>
+              <span class="byline">By <strong>Gbemiga Ojo</strong> · 6h ago</span>
+            </article>
+            <article class="story-card story-card--bordered">
+              <span class="kicker" style="color:var(--accent-sports)">Athletics</span>
+              <a class="story-card__headline" href="#">Tobi Amusan sets new 100m hurdles world record of 12.20s at Diamond League Berlin</a>
+              <p class="story-card__dek">The Nigerian sprinter shaved 0.02 seconds off her own previous best.</p>
+              <span class="byline">By <strong>Seun Adamu</strong> · 9h ago</span>
+            </article>
+            <article class="story-card story-card--bordered">
+              <span class="kicker" style="color:var(--accent-sports)">Basketball</span>
+              <a class="story-card__headline" href="#">BAL Championship: Rivers Hoopers defeat Petro de Luanda 88–74 to win first continental title</a>
+              <p class="story-card__dek">Port Harcourt erupted in celebration as the Hoopers completed a dominant BAL season.</p>
+              <span class="byline">By <strong>Ayo Banwo</strong> · 11h ago</span>
+            </article>
+          </div>
+          <div class="pull-quote" style="margin-top:var(--sp-lg); border-left-color:var(--accent-sports);">
+            "This generation of Nigerian athletes is doing something truly historic — winning not just at home, but on every global stage."
+            <br /><small style="font-size:13px; font-style:normal; color:var(--light-grey);">— Funke Oladipo, Sports Editor, TuringTech News</small>
+          </div>
+        </section>
+      </div><!-- /dual-panel Finance|Sports -->
+
+
+      <!-- TECHNOLOGY SECTION -->
+      <section class="section-row" aria-labelledby="tech-heading" style="padding-top:var(--sp-xl);">
+        <div class="section-row__header">
+          <h2 class="section-row__title" id="tech-heading" style="color:var(--accent-tech);">Technology</h2>
+          <a class="section-row__more" href="#">More Tech →</a>
+        </div>
+        <div class="cards-grid cards-grid--4plus">
+          <article class="story-card">
+            <img class="story-card__img"
+              src="https://images.unsplash.com/photo-1677442135703-1787eea5ce01?w=600&h=220&fit=crop&auto=format"
+              alt="AI technology" loading="lazy" style="height:220px;" />
+            <span class="kicker" style="color:var(--accent-tech)">Artificial Intelligence</span>
+            <a class="story-card__headline" href="#" style="font-size:18px;">TuringOS 3.0 Ships with "Autonomous Agents" — and the Enterprise World Is Paying Attention</a>
+            <p class="story-card__dek">The open-source platform's new agent framework can independently manage cloud infrastructure, write and test code, and coordinate across enterprise systems.</p>
+            <span class="byline">By <strong>Yemi Adesanya</strong> &amp; <strong>Clara Hoffmann</strong> · 10h ago</span>
+          </article>
+          <article class="story-card story-card--bordered">
+            <img class="story-card__img"
+              src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=180&fit=crop&auto=format"
+              alt="Semiconductor" loading="lazy" style="height:140px;" />
+            <span class="kicker" style="color:var(--accent-tech)">Semiconductors</span>
+            <a class="story-card__headline" href="#">Nigeria's first domestic chip fab breaks ground in Abuja Technology Park</a>
+            <span class="byline">By <strong>Ugo Ifeanyichukwu</strong> · 12h ago</span>
+          </article>
+          <article class="story-card story-card--bordered">
+            <img class="story-card__img"
+              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=180&fit=crop&auto=format"
+              alt="Satellite" loading="lazy" style="height:140px;" />
+            <span class="kicker" style="color:var(--accent-tech)">Space Tech</span>
+            <a class="story-card__headline" href="#">EagleSat-2 successfully reaches orbit — Nigeria's most advanced Earth observation satellite yet</a>
+            <span class="byline">By <strong>Funmi Oshodi</strong> · 14h ago</span>
+          </article>
+          <article class="story-card story-card--bordered">
+            <span class="kicker" style="color:var(--accent-tech)">Cybersecurity</span>
+            <a class="story-card__headline" href="#">State-sponsored hackers targeted West African financial grid in coordinated attack, ECOWAS report reveals</a>
+            <p class="story-card__dek">The November 2025 incident went undetected for 11 days and affected four central banks.</p>
+            <span class="byline">By <strong>Dotun Faremi</strong> · 16h ago</span>
+          </article>
+        </div>
+      </section>
+
+
+      <!-- MID-PAGE AD SLOT -->
+      <div style="margin: var(--sp-xl) 0;">
+        <div style="font-family:var(--font-ui);font-size:9px;color:var(--light-grey);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;text-align:center;">Advertisement</div>
+        <div class="ad-placeholder" style="height:100px; max-width:100%;">
+          <span>Advertisement</span>
+          <small>970 × 90 — Mid-Page Leaderboard · Insert Ad Tag Here</small>
+        </div>
+      </div>
+
+
+      <!-- TRIPLE LAYOUT: HEALTH | ENTERTAINMENT | POLITICS -->
+      <div class="triple-layout" style="padding-bottom:var(--sp-xl); border-bottom:1px solid var(--rule);">
+
+        <section aria-labelledby="health-heading">
+          <div class="section-row__header" style="border-bottom:3px solid var(--accent-health);">
+            <h2 class="section-row__title" id="health-heading" style="color:var(--accent-health);">Health &amp; Science</h2>
+            <a class="section-row__more" href="#">More →</a>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:var(--sp-md); margin-top:var(--sp-md);">
+            <article class="story-card">
+              <img class="story-card__img"
+                src="https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=180&fit=crop&auto=format"
+                alt="Medical research" loading="lazy" style="height:160px;"/>
+              <span class="kicker" style="color:var(--accent-health)">Vaccines</span>
+              <a class="story-card__headline" href="#">WHO-approved mRNA malaria vaccine to reach 12 million Nigerians by June 2026</a>
+              <p class="story-card__dek">Phase III data shows 89% efficacy; the vaccine could prevent 200,000 deaths annually across Africa.</p>
+              <span class="byline">By <strong>Dr. Amaka Obi</strong> · 4h ago</span>
+            </article>
+            <article class="story-card">
+              <span class="kicker" style="color:var(--accent-health)">Mental Health</span>
+              <a class="story-card__headline" href="#">Workplace mental health crisis: 1 in 3 Nigerian professionals report burnout, survey finds</a>
+              <span class="byline">By <strong>Kemi Fashola</strong> · 8h ago</span>
+            </article>
+            <article class="story-card">
+              <span class="kicker" style="color:var(--accent-health)">Nutrition</span>
+              <a class="story-card__headline" href="#">Ultra-processed foods linked to 40% higher risk of cognitive decline in adults over 50</a>
+              <span class="byline">By <strong>Dr. Gbenga Aina</strong> · 1d ago</span>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="ent-heading" style="border-left:1px solid var(--rule); padding-left:var(--col-gap);">
+          <div class="section-row__header" style="border-bottom:3px solid var(--accent-ent);">
+            <h2 class="section-row__title" id="ent-heading" style="color:var(--accent-ent);">Entertainment</h2>
+            <a class="section-row__more" href="#">More →</a>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:var(--sp-md); margin-top:var(--sp-md);">
+            <article class="story-card">
+              <img class="story-card__img"
+                src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=400&h=180&fit=crop&auto=format"
+                alt="Film" loading="lazy" style="height:160px;"/>
+              <span class="kicker" style="color:var(--accent-ent)">Film</span>
+              <a class="story-card__headline" href="#">"Echoes of Lagos" breaks Netflix's record for African content with 40M streams in seven days</a>
+              <p class="story-card__dek">Director Chioma Ezinwa's Nollywood epic is being called a turning point for global African cinema.</p>
+              <span class="byline">By <strong>Bola Adekunle</strong> · 5h ago</span>
+            </article>
+            <article class="story-card">
+              <span class="kicker" style="color:var(--accent-ent)">Music</span>
+              <a class="story-card__headline" href="#">Burna Boy's "Roots &amp; Frequencies" album debuts at No. 1 in 42 countries simultaneously</a>
+              <span class="byline">By <strong>Temi Ajayi</strong> · 9h ago</span>
+            </article>
+            <article class="story-card">
+              <span class="kicker" style="color:var(--accent-ent)">Television</span>
+              <a class="story-card__headline" href="#">Africa Magic to launch 24-hour live drama channel in partnership with six Nollywood studios</a>
+              <span class="byline">By <strong>Ify Okoro</strong> · 1d ago</span>
+            </article>
+          </div>
+        </section>
+
+        <section aria-labelledby="politics-heading" style="border-left:1px solid var(--rule); padding-left:var(--col-gap);">
+          <div class="section-row__header" style="border-bottom:3px solid var(--accent-politics);">
+            <h2 class="section-row__title" id="politics-heading" style="color:var(--accent-politics);">Politics</h2>
+            <a class="section-row__more" href="#">More →</a>
+          </div>
+          <div style="display:flex; flex-direction:column; gap:var(--sp-md); margin-top:var(--sp-md);">
+            <article class="story-card">
+              <img class="story-card__img"
+                src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=400&h=180&fit=crop&auto=format"
+                alt="Government" loading="lazy" style="height:160px;"/>
+              <span class="kicker" style="color:var(--accent-politics)">Legislature</span>
+              <a class="story-card__headline" href="#">National Assembly passes Nigeria Digital Economy Act 2026 after landmark bipartisan vote</a>
+              <p class="story-card__dek">The bill creates a $500M sovereign digital fund and mandates AI transparency for public institutions.</p>
+              <span class="byline">By <strong>Adaeze Okoro</strong> · 3h ago</span>
+            </article>
+            <article class="story-card">
+              <span class="kicker" style="color:var(--accent-politics)">Geopolitics</span>
+              <a class="story-card__headline" href="#">ECOWAS summit ends with historic trade liberalisation agreement covering 17 member states</a>
+              <span class="byline">By <strong>Emeka Diala</strong> · 7h ago</span>
+            </article>
+            <article class="story-card">
+              <span class="kicker" style="color:var(--accent-politics)">Local Govt</span>
+              <a class="story-card__headline" href="#">Rivers State governor unveils $2.1B infrastructure masterplan for Port Harcourt smart city transformation</a>
+              <span class="byline">By <strong>Ifeanyi Peterside</strong> · 10h ago</span>
+            </article>
+          </div>
+        </section>
+
+      </div><!-- /triple-layout -->
+
+
+      <!-- DUAL PANEL: FASHION | WEATHER -->
+      <div class="dual-panel">
+        <section aria-labelledby="fashion-heading">
+          <div class="section-row__header">
+            <h2 class="section-row__title" id="fashion-heading" style="color:var(--accent-fashion);">Fashion &amp; Style</h2>
+            <a class="section-row__more" href="#">More Fashion →</a>
+          </div>
+          <div class="cards-grid cards-grid--3">
+            <article class="story-card">
+              <img class="story-card__img"
+                src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=220&fit=crop&auto=format"
+                alt="Fashion" loading="lazy" />
+              <span class="kicker" style="color:var(--accent-fashion)">Runway</span>
+              <a class="story-card__headline" href="#">Lagos Fashion Week 2026: Adire reimagined for the global luxury market</a>
+              <p class="story-card__dek">Ten designers, one textile — how Nigeria's Adire fabric is conquering Paris, Milan, and New York.</p>
+              <span class="byline">By <strong>Ngozi Agu</strong> · 7h ago</span>
+            </article>
+            <article class="story-card story-card--bordered">
+              <span class="kicker" style="color:var(--accent-fashion)">Sustainability</span>
+              <a class="story-card__headline" href="#">Africa's circular fashion economy is growing 3× faster than global average, new report finds</a>
+              <span class="byline">By <strong>Sade Williams</strong> · 1d ago</span>
+            </article>
+            <article class="story-card story-card--bordered">
+              <span class="kicker" style="color:var(--accent-fashion)">Designers</span>
+              <a class="story-card__headline" href="#">Meet the five under-35 African designers reshaping what luxury fashion means in 2026</a>
+              <span class="byline">By <strong>Aisha Lawal</strong> · 2d ago</span>
+            </article>
+          </div>
+        </section>
+
+        <div class="dual-panel__divider"></div>
+
+        <section aria-labelledby="weather-heading">
+          <div class="section-row__header">
+            <h2 class="section-row__title" id="weather-heading" style="color:var(--accent-weather);">Weather &amp; Climate</h2>
+            <a class="section-row__more" href="#">Full Forecast →</a>
+          </div>
+          <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:var(--sp-md); margin-bottom:var(--sp-lg);">
+            <div style="background:var(--cream-dark); padding:var(--sp-md); border-left:3px solid var(--accent-weather);">
+              <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;color:var(--mid-grey);">LAGOS</div>
+              <div style="font-family:var(--font-display);font-size:32px;">33°C ⛅</div>
+              <div style="font-family:var(--font-ui);font-size:12px;color:var(--mid-grey);">Scattered showers · 76% humidity</div>
+            </div>
+            <div style="background:var(--cream-dark); padding:var(--sp-md); border-left:3px solid var(--accent-weather);">
+              <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;color:var(--mid-grey);">ABUJA</div>
+              <div style="font-family:var(--font-display);font-size:32px;">29°C ☀️</div>
+              <div style="font-family:var(--font-ui);font-size:12px;color:var(--mid-grey);">Clear and dry · 45% humidity</div>
+            </div>
+            <div style="background:var(--cream-dark); padding:var(--sp-md); border-left:3px solid var(--accent-weather);">
+              <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;color:var(--mid-grey);">KANO</div>
+              <div style="font-family:var(--font-display);font-size:32px;">37°C 🌤</div>
+              <div style="font-family:var(--font-ui);font-size:12px;color:var(--mid-grey);">Hot and dusty · Harmattan gusts</div>
+            </div>
+            <div style="background:var(--cream-dark); padding:var(--sp-md); border-left:3px solid var(--accent-weather);">
+              <div style="font-family:var(--font-ui);font-size:11px;font-weight:700;color:var(--mid-grey);">ENUGU</div>
+              <div style="font-family:var(--font-display);font-size:32px;">28°C 🌦</div>
+              <div style="font-family:var(--font-ui);font-size:12px;color:var(--mid-grey);">Light showers evening · 80% humidity</div>
+            </div>
+          </div>
+          <article class="story-card">
+            <span class="kicker" style="color:var(--accent-weather)">Climate</span>
+            <a class="story-card__headline" href="#">Niger Delta faces heightened flood risk this rainy season; NEMA activates 12 emergency centres</a>
+            <p class="story-card__dek">Meteorologists warn of above-average rainfall from June through September across the South-South zone.</p>
+            <span class="byline">By <strong>Patience Ekwueme</strong> · 6h ago</span>
+          </article>
+        </section>
+      </div><!-- /dual-panel fashion|weather -->
+
+
+      <!-- OPINION ROW -->
+      <section aria-labelledby="opinion-heading" style="padding: var(--sp-xl) 0;">
+        <div class="section-row__header">
+          <h2 class="section-row__title" id="opinion-heading">Opinion &amp; Analysis</h2>
+          <a class="section-row__more" href="#">More Opinion →</a>
+        </div>
+        <div class="opinion-row">
+          <article class="opinion-card">
+            <div class="opinion-card__author-row">
+              <div class="opinion-card__avatar">🧑🏾‍💼</div>
+              <div>
+                <div class="opinion-card__author-name">Prof. Chukwuemeka Eze</div>
+                <div class="opinion-card__author-title">Senior Fellow, AI Governance Institute</div>
+              </div>
+            </div>
+            <a class="opinion-card__headline" href="#">The Turing Accord is a st

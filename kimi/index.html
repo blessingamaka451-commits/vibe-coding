@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turingtech News | Global Technology, Finance & Culture</title>
+    
+    <!-- 
+      ============================================
+      ENGINEERING NOTES FOR TEAM MEMBERS
+      ============================================
+      1.  ARCHITECTURE: This is a semantic HTML5 structure using <header>, <nav>, <main>, <aside>, and <footer>.
+      2.  GRID SYSTEM: Uses a CSS Grid based on a 12-column layout (3-6-3 split for main content).
+      3.  TYPOGRAPHY: 
+          - Headlines: 'Playfair Display' (Serif) to mimic the authoritative WSJ feel.
+          - UI/Nav/Body: 'Inter' (Sans-Serif) for clean readability.
+      4.  AD PLACEMENTS:
+          - .ad-leaderboard: Top banner (970x90 or 728x90).
+          - .ad-sidebar: Right rail (300x600 or 300x250).
+          - .ad-inline: Mid-article native ads.
+      5.  RESPONSIVE: 
+          - Desktop: 3-column layout (Left Rail, Main, Right Rail).
+          - Tablet: 2-column (Main expands, Right Rail drops).
+          - Mobile: Single column stack.
+      6.  DYNAMIC DATA: 
+          - Replace static text in .headline, .timestamp, and .article-card with API calls.
+          - The stock ticker in <header> is a placeholder for a WebSocket or REST feed.
+      7.  PERFORMANCE: 
+          - Images use 'srcset' attributes (currently omitted for brevity, add for prod).
+          - CSS is contained in one block for portability; split into components for production.
+      8.  ACCESSIBILITY: ARIA labels included for nav and ad regions.
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ============================================
+           CSS RESET & BASE VARIABLES
+           ============================================ */
+        :root {
+            --color-bg: #ffffff;
+            --color-text: #1a1a1a;
+            --color-text-secondary: #555555;
+            --color-text-muted: #888888;
+            --color-border: #e0e0e0;
+            --color-border-dark: #1a1a1a;
+            --color-accent: #0058a3; /* WSJ Blue */
+            --color-accent-hover: #004a8a;
+            --color-ad-bg: #f4f4f4;
+            --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --max-width: 1280px;
+            --section-padding: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: var(--color-accent);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ============================================
+           UTILITY CLASSES
+           ============================================ */
+        .container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-label {
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-accent);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .divider {
+            border: none;
+            height: 1px;
+            background-color: var(--color-border);
+            margin: 0;
+        }
+
+        .divider-thick {
+            height: 2px;
+            background-color: var(--color-border-dark);
+        }
+
+        /* ============================================
+           ADVERTISEMENT PLACEHOLDERS
+           ============================================
+           TEAM: Replace background/padding with actual 
+           ad scripts (e.g., Google AdSense, GAM).
+           Ensure 'aria-label="Advertisement"' remains 
+           for screen readers.
+        */
+        .ad-container {
+            background-color: var(--color-ad-bg);
+            border: 1px solid var(--color-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ad-label {
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.65rem;
+            color: var(--color-text-muted);
+            background: var(--color-bg);
+            padding: 0 4px;
+            line-height: 1;
+        }
+
+        /* Leaderboard: Top of page */
+        .ad-leaderboard {
+            width: 100%;
+            min-height: 90px;
+            margin-bottom: 16px;
+        }
+
+        /* Sidebar: Right rail */
+        .ad-sidebar {
+            width: 100%;
+            min-height: 250px;
+            margin-bottom: 24px;
+        }
+
+        /* Inline: Within article flow */
+        .ad-inline {
+            width: 100%;
+            min-height: 250px;
+            margin: 24px 0;
+        }
+
+        /* ============================================
+           HEADER & MASTHEAD
+           ============================================ */
+        .top-bar {
+            background-color: var(--color-text);
+            color: #fff;
+            font-size: 0.8rem;
+            padding: 6px 0;
+        }
+
+        .top-bar-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stock-ticker {
+            font-family: var(--font-sans);
+            font-weight: 500;
+            display: flex;
+            gap: 20px;
+        }
+
+        .ticker-item {
+            display: flex;
+            gap: 6px;
+        }
+
+        .ticker-item .change-up { color: #4caf50; }
+        .ticker-item .change-down { color: #f44336; }
+
+        .user-actions {
+            display: flex;
+            gap: 16px;
+            font-weight: 600;
+        }
+
+        .user-actions a {
+            color: #fff;
+            opacity: 0.9;
+        }
+        .user-actions a:hover { opacity: 1; color: #fff; }
+
+        .masthead {
+            text-align: center;
+            padding: 24px 0 16px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .masthead-date {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            color: var(--color-text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 8px;
+        }
+
+        .logo {
+            font-family: var(--font-serif);
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            color: var(--color-text);
+        }
+
+        /* ============================================
+           NAVIGATION
+           ============================================ */
+        .main-nav {
+            border-bottom: 2px solid var(--color-border-dark);
+            position: sticky;
+            top: 0;
+            background: var(--color-bg);
+            z-index: 100;
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 48px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-accent);
+            border-bottom: 2px solid var(--color-accent);
+            padding-bottom: 14px; /* Align with border */
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            cursor: pointer;
+        }
+
+        /* ============================================
+           MAIN GRID LAYOUT
+           ============================================
+           WSJ uses a strict 3-6-3 column split.
+           Left: 25% (Opinion/What's News)
+           Center: 50% (Hero/Top Stories)
+           Right: 25% (Ads/Latest News)
+        */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            gap: 32px;
+            padding-top: 24px;
+            padding-bottom: 40px;
+        }
+
+        /* ============================================
+           LEFT COLUMN (Rail)
+           ============================================ */
+        .col-left {
+            border-right: 1px solid var(--color-border);
+            padding-right: 24px;
+        }
+
+        .whats-news {
+            margin-bottom: 24px;
+        }
+
+        .whats-news h2 {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--color-border-dark);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        .news-bullet {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            padding-bottom: 12px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .news-bullet:last-child {
+            border-bottom: none;
+        }
+
+        .opinion-teaser {
+            margin-top: 32px;
+        }
+
+        .opinion-teaser h2 {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--color-border-dark);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        .opinion-card {
+            margin-bottom: 20px;
+        }
+
+        .opinion-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 6px;
+        }
+
+        .opinion-card .author {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            font-style: italic;
+        }
+
+        /* ============================================
+           CENTER COLUMN (Hero & Main Feed)
+           ============================================ */
+        .col-center {
+            padding: 0 8px;
+        }
+
+        .hero-article {
+            margin-bottom: 32px;
+        }
+
+        .hero-image {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+            margin-bottom: 16px;
+            background-color: #ddd; /* Placeholder */
+        }
+
+        .hero-headline {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            letter-spacing: -0.01em;
+        }
+
+        .hero-summary {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .byline {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+
+        .byline .author-name {
+            color: var(--color-text);
+            font-weight: 700;
+        }
+
+        /* Secondary Stories Grid */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 32px;
+            padding-top: 24px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .story-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-card img {
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            margin-bottom: 12px;
+            background-color: #ddd;
+        }
+
+        .story-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 8px;
+        }
+
+        .story-card p {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.4;
+        }
+
+        /* ============================================
+           RIGHT COLUMN (Ads & Latest)
+           ============================================ */
+        .col-right {
+            padding-left: 24px;
+            border-left: 1px solid var(--color-border);
+        }
+
+        .latest-list {
+            margin-bottom: 24px;
+        }
+
+        .latest-list h2 {
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--color-border-dark);
+            padding-bottom: 8px;
+            margin-bottom: 16px;
+        }
+
+        .latest-item {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--color-border);
+            font-size: 0.9rem;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+
+        .latest-item .timestamp {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            margin-top: 4px;
+            font-weight: 400;
+        }
+
+        /* ============================================
+           SECTION BANDS (Sports, Tech, etc.)
+           ============================================
+           TEAM: These sections can be converted into 
+           reusable Web Components or React/Vue slots.
+        */
+        .section-band {
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--color-border-dark);
+            padding-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-sans);
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .section-header a {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--color-accent);
+        }
+
+        .band-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .band-card img {
+            width: 100%;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            margin-bottom: 10px;
+            background-color: #ddd;
+        }
+
+        .band-card h4 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .band-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+            line-height: 1.4;
+        }
+
+        /* ============================================
+           FOOTER
+           ============================================ */
+        .site-footer {
+            background-color: #f8f8f8;
+            border-top: 3px solid var(--color-border-dark);
+            padding: 48px 0 24px;
+            margin-top: 48px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-brand .logo-sm {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .footer-brand p {
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+            max-width: 300px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-sans);
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 16px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            color: var(--color-text-secondary);
+        }
+
+        .footer-col a:hover {
+            color: var(--color-accent);
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--color-border);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* ============================================
+           RESPONSIVE BREAKPOINTS
+           ============================================ */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr 2fr;
+            }
+            .col-right {
+                display: none; /* Hide right rail on tablets */
+            }
+            .band-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .col-left {
+                border-right: none;
+                padding-right: 0;
+                order: 2;
+            }
+            .col-center {
+                order: 1;
+            }
+            .nav-links {
+                display: none; /* TEAM: Replace with hamburger menu */
+            }
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+            .band-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .logo { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+         TOP BAR: Stock Ticker & User Actions
+         ============================================ -->
+    <div class="top-bar">
+        <div class="container top-bar-inner">
+            <div class="stock-ticker" aria-label="Market Data">
+                <!-- ENGINEERING: Inject real-time data here via API -->
+                <div class="ticker-item">
+                    <span>S&P 500</span>
+                    <span class="change-up">▲ 0.45%</span>
+                </div>
+                <div class="ticker-item">
+                    <span>NASDAQ</span>
+                    <span class="change-down">▼ 0.12%</span>
+                </div>
+                <div class="ticker-item">
+                    <span>TURINGTECH IDX</span>
+                    <span class="change-up">▲ 1.24%</span>
+                </div>
+            </div>
+            <div class="user-actions">
+                <a href="#">Subscribe</a>
+                <a href="#">Sign In</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+         MASTHEAD: Brand Identity
+         ============================================ -->
+    <header class="masthead">
+        <div class="container">
+            <div class="masthead-date">Tuesday, May 12, 2026</div>
+            <div class="logo">Turingtech News</div>
+        </div>
+    </header>
+
+    <!-- ============================================
+         MAIN NAVIGATION
+         ============================================ -->
+    <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="container nav-inner">
+            <ul class="nav-links">
+                <li><a href="#news">News</a></li>
+                <li><a href="#finance">Finance</a></li>
+                <li><a href="#tech">Technology</a></li>
+                <li><a href="#politics">Politics</a></li>
+                <li><a href="#sports">Sports</a></li>
+                <li><a href="#health">Health</a></li>
+                <li><a href="#entertainment">Entertainment</a></li>
+                <li><a href="#fashion">Fashion</a></li>
+                <li><a href="#weather">Weather</a></li>
+            </ul>
+            <div class="search-box" aria-label="Search">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"></path>
+                </svg>
+                <span>Search</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         LEADERBOARD ADVERTISEMENT
+         TEAM: Replace this div with your Ad Manager script.
+         ============================================ -->
+    <div class="container" style="padding-top: 24px;">
+        <div class="ad-container ad-leaderboard" aria-label="Advertisement">
+            <span class="ad-label">Advertisement</span>
+            Leaderboard Ad Space (970x90)
+        </div>
+    </div>
+
+    <!-- ============================================
+         MAIN CONTENT GRID
+         ============================================ -->
+    <main class="container content-grid">
+
+        <!-- LEFT COLUMN: What's News & Opinion -->
+        <aside class="col-left" aria-label="Left Rail">
+            
+            <section class="whats-news">
+                <h2>What's News</h2>
+                <!-- ENGINEERING: Loop through top 5 breaking headlines -->
+                <article class="news-bullet">
+                    <strong>Technology:</strong> Quantum computing startup reaches 1,000 qubits, challenging industry leaders.
+                </article>
+                <article class="news-bullet">
+                    <strong>Finance:</strong> Federal Reserve signals potential rate cuts in Q3 amid cooling inflation.
+                </article>
+                <article class="news-bullet">
+                    <strong>Politics:</strong> Senate committee passes new framework for AI regulation.
+                </article>
+                <article class="news-bullet">
+                    <strong>Markets:</strong> Asian markets rally as trade talks resume in Geneva.
+                </article>
+                <article class="news-bullet">
+                    <strong>Health:</strong> Breakthrough in mRNA vaccines shows promise against autoimmune diseases.
+                </article>
+            </section>
+
+            <hr class="divider">
+
+            <section class="opinion-teaser">
+                <h2>Opinion</h2>
+                <article class="opinion-card">
+                    <h3>The Future of Remote Work Is Not Hybrid—It's Async</h3>
+                    <div class="author">By Sarah Jenkins</div>
+                </article>
+                <article class="opinion-card">
+                    <h3>Why Green Energy Needs Better Storage, Not More Subsidies</h3>
+                    <div class="author">By Dr. Alan Grant</div>
+                </article>
+            </section>
+
+        </aside>
+
+        <!-- CENTER COLUMN: Hero & Top Stories -->
+        <section class="col-center" aria-label="Top Stories">
+            
+            <!-- HERO ARTICLE -->
+            <article class="hero-article">
+                <!-- ENGINEERING: Use responsive srcset for images -->
+                <img src="https://images.unsplash.com/photo-1504384308090-c54be3852f33?auto=format&fit=crop&w=1200&q=80" 
+                     alt="Server room representing AI infrastructure" 
+                     class="hero-image">
+                
+                <span class="section-label">Artificial Intelligence</span>
+                <h1 class="hero-headline">
+                    Tech Giants Race to Build Trillion-Parameter AI Models as Compute Costs Skyrocket
+                </h1>
+                <p class="hero-summary">
+                    The next generation of large language models requires unprecedented infrastructure investment, 
+                    reshaping the competitive landscape for cloud providers and chip manufacturers worldwide.
+                </p>
+                <div class="byline">
+                    By <span class="author-name">James Corfield</span> and <span class="author-name">Elena Rostova</span> 
+                    | Turingtech News | 12 min read
+                </div>
+            </article>
+
+            <hr class="divider">
+
+            <!-- SECONDARY STORIES -->
+            <div class="stories-grid">
+                <article class="story-card">
+                    <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=600&q=80" 
+                         alt="Stock market trading floor">
+                    <span class="section-label">Finance</span>
+                    <h3>Retail Investors Pivot to Treasury Bills as Volatility Spooks Markets</h3>
+                    <p>Fixed-income assets see record inflows for the third consecutive month.</p>
+                </article>
+
+                <article class="story-card">
+                    <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=600&q=80" 
+                         alt="Sports stadium">
+                    <span class="section-label">Sports</span>
+                    <h3>Champions League Final Sees Historic Viewership Numbers Across Streaming Platforms</h3>
+                    <p>Digital broadcasts overtake traditional cable for the first time in major final history.</p>
+                </article>
+            </div>
+
+            <!-- INLINE ADVERTISEMENT -->
+            <div class="ad-container ad-inline" aria-label="Advertisement">
+                <span class="ad-label">Advertisement</span>
+                Inline Article Ad (728x90 or Native)
+            </div>
+
+            <div class="stories-grid">
+                <article class="story-card">
+                    <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80" 
+                         alt="Medical technology">
+                    <span class="section-label">Health</span>
+                    <h3>Wearable Devices Now Detect Early Signs of Diabetes With 94% Accuracy</h3>
+                    <p>New FDA-cleared algorithms turn consumer smartwatches into preventive health tools.</p>
+                </article>
+
+                <article class="story-card">
+                    <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=600&q=80" 
+                         alt="Team working in tech office">
+                    <span class="section-label">Technology</span>
+                    <h3>Silicon Valley's Return-to-Office Mandates Face Legal Challenges</h3>
+                    <p>Employee unions argue new attendance policies violate remote-work contracts signed in 2021.</p>
+                </article>
+            </div>
+
+        </section>
+
+        <!-- RIGHT COLUMN: Ads & Latest -->
+        <aside class="col-right" aria-label="Right Rail">
+            
+            <!-- SIDEBAR ADVERTISEMENT TOP -->
+            <div class="ad-container ad-sidebar" aria-label="Advertisement">
+                <span class="ad-label">Advertisement</span>
+                Sidebar Ad Space (300x250)
+            </div>
+
+            <section class="latest-list">
+                <h2>Latest Headlines</h2>
+                <!-- ENGINEERING: Auto-refresh this list every 5 mins via AJAX -->
+                <article class="latest-item">
+                    Global summit on cybersecurity opens in Brussels.
+                    <span class="timestamp">2 min ago</span>
+                </article>
+                <article class="latest-item">
+                    Fashion houses adopt AI-driven supply chains to cut waste.
+                    <span class="timestamp">14 min ago</span>
+                </article>
+                <article class="latest-item">
+                    Hurricane season forecast predicts above-average activity.
+                    <span class="timestamp">32 min ago</span>
+                </article>
+                <article class="latest-item">
+                    Streaming wars intensify as major studio launches ad-tier globally.
+                    <span class="timestamp">1 hr ago</span>
+                </article>
+                <article class="latest-item">
+                    Electric vehicle sales in Europe surpass diesel for first time.
+                    <span class="timestamp">2 hr ago</span>
+                </article>
+            </section>
+
+            <!-- SIDEBAR ADVERTISEMENT BOTTOM -->
+            <div class="ad-container ad-sidebar" aria-label="Advertisement">
+                <span class="ad-label">Advertisement</span>
+                Sidebar Ad Space (300x600)
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- ============================================
+         SECTION BANDS (Horizontal Categories)
+         ============================================ -->
+    <div class="container">
+        
+        <!-- TECHNOLOGY BAND -->
+        <section class="section-band" id="tech">
+            <div class="section-header">
+                <h2>Technology</h2>
+                <a href="#">View All →</a>
+            </div>
+            <div class="band-grid">
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=400&q=80" alt="Chip">
+                    <h4>Semiconductor Shortage Eases, But Advanced Nodes Remain Constrained</h4>
+                    <p>Manufacturing capacity for 3nm chips still lags behind demand from AI chipmakers.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80" alt="Space">
+                    <h4>SpaceX Rival Secures $2B Funding for Reusable Heavy Launcher</h4>
+                    <p>Private space race heats up with new entrant targeting lunar logistics.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80" alt="Code">
+                    <h4>Open-Source AI Licenses Face Legal Scrutiny Over Commercial Use</h4>
+                    <p>Developers debate the boundaries of "open" as billion-dollar models build on free code.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=400&q=80" alt="Cybersecurity">
+                    <h4>Ransomware Attacks Shift Focus to Mid-Sized Cloud Providers</h4>
+                    <p>Threat actors exploit managed service providers to breach multiple clients simultaneously.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- SPORTS & ENTERTAINMENT BAND -->
+        <section class="section-band" id="sports">
+            <div class="section-header">
+                <h2>Sports & Entertainment</h2>
+                <a href="#">View All →</a>
+            </div>
+            <div class="band-grid">
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=400&q=80" alt="Running track">
+                    <h4>Olympic Trials: New Track Surface Shatters Records in Qualifiers</h4>
+                    <p>Engineers claim the polymer composite returns 12% more energy to sprinters.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1499364615650-ec38552f4f34?auto=format&fit=crop&w=400&q=80" alt="Film set">
+                    <h4>Box Office Rebounds With Original Sci-Fi Epic, Not Sequel</h4>
+                    <p>Industry analysts surprised as 'Nebula Protocol' tops charts without existing IP.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1514525253440-b393452e3383?auto=format&fit=crop&w=400&q=80" alt="Concert">
+                    <h4>Virtual Concerts Generate $400M Revenue in Q1 Alone</h4>
+                    <p>Metaverse platforms prove profitable for artists bypassing traditional touring costs.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1540747913341-32f931ce5b60?auto=format&fit=crop&w=400&q=80" alt="Basketball">
+                    <h4>NBA Salary Cap Projected to Jump 10% Next Season</h4>
+                    <p>New media rights deal injects massive liquidity into free agency market.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- FASHION & WEATHER BAND -->
+        <section class="section-band" id="fashion">
+            <div class="section-header">
+                <h2>Fashion & Lifestyle</h2>
+                <a href="#">View All →</a>
+            </div>
+            <div class="band-grid">
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=400&q=80" alt="Fashion week">
+                    <h4>Sustainable Fabrics Dominate Paris Fashion Week Runways</h4>
+                    <p>Designers pivot to lab-grown leather and recycled ocean plastics.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1506152983158-b4a74a01c721?auto=format&fit=crop&w=400&q=80" alt="Watch">
+                    <h4>Luxury Watch Market Cools as Gen Z Prioritizes Experiences</h4>
+                    <p>Secondary market prices for steel sport watches drop 18% year-over-year.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1592210454359-9043f067919b?auto=format&fit=crop&w=400&q=80" alt="Weather">
+                    <h4>Global Weather: Severe Heatwave Expected Across Southern Europe</h4>
+                    <p>Temperatures in Italy and Greece forecasted to exceed 40°C by weekend.</p>
+                </article>
+                <article class="band-card">
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=400&q=80" alt="Fitness">
+                    <h4>Fitness Tech: Smart Gyms Replace Memberships With Pay-Per-Set Models</h4>
+                    <p>IoT-equipped equipment tracks exact usage, billing users only for active minutes.</p>
+                </article>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="logo-sm">Turingtech News</div>
+                    <p>Independent journalism at the intersection of technology, finance, and culture. Delivering clarity in a complex world since 2024.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Sections</h4>
+                    <ul>
+                        <li><a href="#">News</a></li>
+                        <li><a href="#">Finance</a></li>
+                        <li><a href="#">Markets</a></li>
+                        <li><a href="#">Technology</a></li>
+                        <li><a href="#">Politics</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>More</h4>
+                    <ul>
+                        <li><a href="#">Sports</a></li>
+                        <li><a href="#">Health</a></li>
+                        <li><a href="#">Entertainment</a></li>
+                        <li><a href="#">Fashion</a></li>
+                        <li><a href="#">Weather</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Code of Ethics</a></li>
+                        <li><a href="#">Advertise</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Settings</a></li>
+                        <li><a href="#">Accessibility</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Cookies</a>
+                    <a href="#">Do Not Sell My Info</a>
+                </div>
+                <div>© 2026 Turingtech News. All rights reserved.</div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

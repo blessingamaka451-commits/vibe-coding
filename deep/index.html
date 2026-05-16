@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Turingtech News | Business, Tech & Global Insights</title>
+  <!-- 
+    ==========================================================
+    Turingtech News Landing Page
+    Inspired by Wall Street Journal layout — premium, clean grid
+    Designed for extensibility: ad slots, modular sections, footer.
+    Team members can easily swap content, add widgets, or adjust breakpoints.
+    ==========================================================
+  -->
+  <style>
+    /* ---------- RESET & GLOBAL STYLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #f5f5f0;   /* WSJ-like off-white newsprint */
+      font-family: 'Charter', 'Georgia', 'Times New Roman', serif;
+      color: #1a1a1a;
+      line-height: 1.4;
+    }
+
+    /* Main container uses max-width with side margins, mimics broadsheet */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      background-color: #fff;
+      box-shadow: 0 0 20px rgba(0,0,0,0.05);
+    }
+
+    /* ----- ADVERTISING (TOP BANNER & SIDEBAR SLOTS) ----- */
+    /* Top ad block — above hero, full width */
+    .top-ad-wrapper {
+      background: #eaeaea;
+      text-align: center;
+      padding: 12px 16px;
+      border-bottom: 1px solid #ccc;
+    }
+    .ad-label {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.5px;
+      color: #666;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .ad-placeholder {
+      background: #f0f0f0;
+      border: 1px dashed #aaa;
+      padding: 24px 16px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 14px;
+      color: #444;
+      transition: background 0.2s;
+    }
+    .ad-placeholder:hover {
+      background: #e2e2e2;
+    }
+    /* right rail ad panel (side panels) */
+    .sidebar-ad {
+      margin-top: 24px;
+      margin-bottom: 24px;
+      background: #fafaf7;
+      border: 1px solid #e0ddd5;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .sidebar-ad .ad-placeholder {
+      background: transparent;
+      border: none;
+      padding: 28px 12px;
+    }
+    .sidebar-ad .ad-label {
+      text-align: left;
+      padding-left: 4px;
+    }
+
+    /* ----- HEADER & BRANDING (WSJ STYLE) ----- */
+    .main-header {
+      border-bottom: 4px double #111;
+      padding: 20px 24px 12px 24px;
+      background: white;
+    }
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12px;
+      font-family: Arial, sans-serif;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .date-time {
+      color: #4a4a4a;
+      letter-spacing: 0.3px;
+    }
+    .edition {
+      font-weight: 600;
+      color: #b22;
+    }
+    .logo-area {
+      text-align: center;
+      margin: 16px 0 12px 0;
+    }
+    .logo {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -1px;
+      font-family: 'Times New Roman', serif;
+      color: #0a2f44;
+      text-transform: uppercase;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.02);
+    }
+    .logo span {
+      font-weight: 300;
+      color: #c45500;
+    }
+    .tagline {
+      font-family: Arial, sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+      color: #555;
+      margin-top: 4px;
+    }
+    /* navigation bar */
+    .navbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #ccc;
+      border-bottom: 1px solid #ccc;
+      padding: 8px 20px;
+      background: #fff;
+      font-family: Arial, sans-serif;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2rem;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #1e1e1e;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #b22222;
+    }
+    .subscribe-btn {
+      background: #0a2f44;
+      color: white !important;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+    }
+
+    /* HERO SECTION — classic WSJ featured story grid */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 28px;
+      padding: 28px 24px 20px 24px;
+      border-bottom: 1px solid #e2e2e2;
+    }
+    .lead-story {
+      border-right: 1px solid #eaeaea;
+      padding-right: 28px;
+    }
+    .lead-story img {
+      width: 100%;
+      height: auto;
+      background: #ececec;
+      margin: 12px 0 12px 0;
+      border-radius: 4px;
+    }
+    .category-badge {
+      font-family: Arial, sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #c45500;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .lead-story h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin: 12px 0 12px 0;
+      line-height: 1.2;
+    }
+    .lead-story p {
+      font-size: 1rem;
+      color: #2c2c2c;
+      line-height: 1.4;
+    }
+    .secondary-headlines {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .secondary-headlines .story-item {
+      border-bottom: 1px solid #ececec;
+      padding-bottom: 12px;
+    }
+    .story-item h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    .story-item .summary {
+      font-size: 0.85rem;
+      color: #4a4a4a;
+      margin-top: 6px;
+    }
+
+    /* TWO COLUMN MAIN LAYOUT: content + right rail (includes ad slot) */
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 32px;
+      padding: 32px 24px 40px 24px;
+    }
+    /* left side: news grid (finance, tech, health, sports, etc) */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .card {
+      border-bottom: 1px solid #f0f0ea;
+      padding-bottom: 16px;
+      margin-bottom: 8px;
+    }
+    .card h4 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin: 8px 0 6px;
+    }
+    .card .meta {
+      font-size: 0.7rem;
+      color: #777;
+      text-transform: uppercase;
+      font-family: Arial;
+    }
+    .thumbnail-placeholder {
+      background: #f0ede5;
+      height: 140px;
+      width: 100%;
+      border-radius: 3px;
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #846;
+      font-family: monospace;
+    }
+    /* right rail */
+    .right-rail {
+      border-left: 1px solid #e6e3da;
+      padding-left: 20px;
+    }
+    .trending-list, .weather-module {
+      margin-bottom: 32px;
+    }
+    .trending-list h3, .weather-module h3 {
+      font-family: Arial, sans-serif;
+      font-size: 1rem;
+      border-bottom: 2px solid #c45500;
+      display: inline-block;
+      padding-bottom: 4px;
+      margin-bottom: 16px;
+    }
+    .trending-list ul {
+      list-style: none;
+    }
+    .trending-list li {
+      margin-bottom: 14px;
+      border-bottom: 1px dotted #ddd;
+      padding-bottom: 8px;
+      font-weight: 500;
+    }
+    .weather-today {
+      background: #faf9f5;
+      padding: 12px;
+      text-align: center;
+      border-radius: 8px;
+      font-size: 1.1rem;
+    }
+    .temp {
+      font-size: 2rem;
+      font-weight: bold;
+    }
+
+    /* ----- SECTION SEPARATORS (politics, fashion, entertainment) ----- */
+    .section-break {
+      padding: 16px 24px 8px 24px;
+      border-top: 1px solid #ddd;
+      background: #fff;
+    }
+    .section-title {
+      font-family: Arial, sans-serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: -0.2px;
+      border-left: 5px solid #c45500;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+    .horizontal-articles {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      padding: 0 24px 20px 24px;
+    }
+    .mini-card p {
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-top: 6px;
+    }
+    .footer {
+      background: #1e2a32;
+      color: #e0e0e0;
+      padding: 32px 24px 24px 24px;
+      margin-top: 20px;
+      border-top: 1px solid #2f404c;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+    .footer-col h4 {
+      color: #fff;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .footer-col p, .footer-col a {
+      color: #bbbbbb;
+      text-decoration: none;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+    .footer-col a:hover {
+      color: #f3b33d;
+    }
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid #2f404c;
+      font-size: 0.7rem;
+    }
+    /* responsiveness */
+    @media (max-width: 880px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+      .lead-story {
+        border-right: none;
+        padding-right: 0;
+      }
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+      .right-rail {
+        border-left: none;
+        padding-left: 0;
+      }
+      .news-grid {
+        grid-template-columns: 1fr;
+      }
+      .horizontal-articles {
+        grid-template-columns: repeat(2,1fr);
+      }
+      .navbar .nav-links {
+        gap: 0.9rem;
+      }
+      .logo {
+        font-size: 2.2rem;
+      }
+    }
+    @media (max-width: 560px) {
+      .horizontal-articles {
+        grid-template-columns: 1fr;
+      }
+      .top-nav {
+        flex-direction: column;
+        gap: 6px;
+      }
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    /* dummy image simulation */
+    .mock-img {
+      background: linear-gradient(145deg, #ddd6c8, #cbc3b3);
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- ==========================================================
+       ADVERT SLOT #1: TOP BANNER (above hero, full width)
+       Team: Replace placeholder with any ad network script or image.
+       Dimensions can be adjusted, but wrapper keeps responsive.
+  ========================================================== -->
+  <div class="top-ad-wrapper">
+    <div class="ad-label">Advertisement</div>
+    <div class="ad-placeholder">
+      🔹 Leaderboard Ad Space 🔹 <br>
+      728x90 or responsive — reach premium audience
+    </div>
+  </div>
+
+  <!-- HEADER SECTION -->
+  <header class="main-header">
+    <div class="top-nav">
+      <div class="date-time">Friday, May 12, 2026 | Today's Paper</div>
+      <div class="edition">🔵 Digital Edition | Turingtech Global</div>
+    </div>
+    <div class="logo-area">
+      <div class="logo">TURINGTECH <span>NEWS</span></div>
+      <div class="tagline">Data-Driven Journalism | Markets | Innovation | Culture</div>
+    </div>
+    <div class="navbar">
+      <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#">U.S.</a>
+        <a href="#">World</a>
+        <a href="#">Politics</a>
+        <a href="#">Finance</a>
+        <a href="#">Technology</a>
+        <a href="#">Sports</a>
+        <a href="#">Health</a>
+        <a href="#">Entertainment</a>
+        <a href="#">Fashion</a>
+        <a href="#">Weather</a>
+      </div>
+      <div><a href="#" class="subscribe-btn">Subscribe →</a></div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION with FEATURE STORY (Top News) -->
+  <div class="hero-grid">
+    <div class="lead-story">
+      <div class="category-badge">BREAKING · TECHNOLOGY POLICY</div>
+      <h1>AI Revolution: US and EU near landmark TuringTech regulation pact</h1>
+      <div class="mock-img" style="height: 200px; background: #e8e2d4; display: flex; align-items: center; justify-content: center; color:#5a4a2e;">📸 Lead Image: AI Summit in Brussels</div>
+      <p>Exclusive: Groundbreaking framework aims to balance innovation with ethical safeguards, reshaping global tech landscape. Treasury and major tech CEOs back the deal, marking a new era for responsible AI development.</p>
+    </div>
+    <div class="secondary-headlines">
+      <div class="story-item">
+        <div class="category-badge">FINANCE · MARKETS</div>
+        <h3>Dow notches record high as Fed signals rate stability; tech stocks surge</h3>
+        <div class="summary">Turingtech index jumps 2.3% on robust earnings, AI chip demand drives rally.</div>
+      </div>
+      <div class="story-item">
+        <div class="category-badge">SPORTS · WORLD CUP</div>
+        <h3>USMNT stuns rivals in extra time, advances to semifinals</h3>
+        <div class="summary">Thrilling 3-2 victory sets stage for clash against top-ranked defending champions.</div>
+      </div>
+      <div class="story-item">
+        <div class="category-badge">HEALTH · LONGEVITY</div>
+        <h3>New gene-editing therapy shows promise against rare neurodegenerative disorders</h3>
+        <div class="summary">Turing Medical research unveils breakthrough clinical trial data.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================
+       MAIN CONTENT AREA: LEFT COLUMN (news clusters) + RIGHT RAIL (ad slot + trending + weather)
+       Right rail includes a side advert panel as requested (adverts in the side panels)
+  ========================================================== -->
+  <div class="main-content">
+    <!-- LEFT SIDE: News stories covering finance, sports, tech, health, politics, etc -->
+    <div class="news-grid">
+      <!-- Finance block -->
+      <div class="card">
+        <div class="meta">💰 FINANCE · 5 min ago</div>
+        <h4>Global bonds rally as investors seek safe havens amid trade tensions</h4>
+        <div class="thumbnail-placeholder">📊 Chart: Treasury yields drop</div>
+        <p>Central banks adopt cautious stance; currency markets volatile. Analysts eye next Fed move.</p>
+      </div>
+      <!-- Technology block -->
+      <div class="card">
+        <div class="meta">⚙️ TECHNOLOGY · Quantum Computing</div>
+        <h4>Turing Systems unveils 512-qubit processor, ushering new era</h4>
+        <div class="thumbnail-placeholder">🔬 Quantum chip prototype render</div>
+        <p>Breakthrough accelerates drug discovery and climate modeling. Partners include major research labs.</p>
+      </div>
+      <!-- Sports block -->
+      <div class="card">
+        <div class="meta">🏆 SPORTS · NBA PLAYOFFS</div>
+        <h4>Lakers clinch Western title in double-overtime thriller</h4>
+        <div class="thumbnail-placeholder">🏀 Highlights / game recap</div>
+        <p>James scores 41 as LA advances to NBA Finals; analysts call it "instant classic".</p>
+      </div>
+      <!-- Health block -->
+      <div class="card">
+        <div class="meta">🩺 HEALTH · Wellness</div>
+        <h4>CDC updates guidelines: new RSV vaccine approved for older adults</h4>
+        <div class="thumbnail-placeholder">💉 Vaccine distribution graphic</div>
+        <p>Health systems prepare for fall immunization rollout. Efficacy rates exceed 85% in trials.</p>
+      </div>
+      <!-- Politics block -->
+      <div class="card">
+        <div class="meta">🏛️ POLITICS · CAPITOL HILL</div>
+        <h4>Bipartisan infrastructure 2.0 package includes $45B for rural broadband</h4>
+        <div class="thumbnail-placeholder">📰 Congress voting session</div>
+        <p>Proposal expected to pass by end of month, bridging digital divide across America.</p>
+      </div>
+      <!-- Entertainment + Fashion combined but we show detailed cards later, but here extra variety -->
+      <div class="card">
+        <div class="meta">🎬 ENTERTAINMENT · CINEMA</div>
+        <h4>'Neural Nexus' breaks box office records, sparks AI screenplay debate</h4>
+        <div class="thumbnail-placeholder">🎥 Movie poster placeholder</div>
+        <p>Sci-fi thriller earns $189M opening weekend, fans praise revolutionary VFX.</p>
+      </div>
+    </div>
+
+    <!-- RIGHT RAIL: Includes Side Panel Ad #2 (as requested), plus Trending, Weather -->
+    <aside class="right-rail">
+      <!-- SIDE ADVERT (panel advertisment) -->
+      <div class="sidebar-ad">
+        <div class="ad-label">Advertisement — Side Panel</div>
+        <div class="ad-placeholder">
+          🖥️ 300x250 MPU<br>
+          Reach decision-makers & tech leaders<br>
+          <span style="font-size:10px;">Contact ads@turingtech.news</span>
+        </div>
+      </div>
+
+      <!-- WEATHER MODULE (as per requirement) -->
+      <div class="weather-module">
+        <h3>🌤️ Weather | Global Tech Hubs</h3>
+        <div class="weather-today">
+          <div><strong>San Francisco</strong> <span class="temp">64°F</span> / Partly Cloudy</div>
+          <div><strong>New York</strong> 72°F / Sunny</div>
+          <div><strong>London</strong> 58°F / Light Rain</div>
+          <div><strong>Tokyo</strong> 78°F / Clear</div>
+          <div style="margin-top:8px; font-size:12px;">Full forecast: NYC, SF, LON, TKO, BER</div>
+        </div>
+      </div>
+
+      <!-- TRENDING / MOST READ -->
+      <div class="trending-list">
+        <h3>📈 Most Read Today</h3>
+        <ul>
+          <li>1. How generative AI transforms M&A strategies</li>
+          <li>2. FedEx and Amazon: the new delivery wars</li>
+          <li>3. Fashion Week: sustainable luxury dominates runways</li>
+          <li>4. Healthcare disruptors: telehealth valuations soar</li>
+          <li>5. Inside the cryptocurrency rebound: Bitcoin crosses $72k</li>
+        </ul>
+      </div>
+      <!-- additional side advert if needed: but requirement said 'adverts in the side panels' so we already placed one, but can add second as optional -->
+      <div class="sidebar-ad" style="margin-top: 12px;">
+        <div class="ad-label">Sponsored Content</div>
+        <div class="ad-placeholder">📢 Turingtech Pro • Exclusive insights for subscribers</div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==========================================================
+       FASHION + ENTERTAINMENT + POLITICS EXTENDED VERTICALS
+       professional newspaper style: horizontal row for fashion/politics/entertainment
+  ========================================================== -->
+  <div class="section-break">
+    <div class="section-title">🎭 CULTURE & LIFESTYLE</div>
+  </div>
+  <div class="horizontal-articles">
+    <div class="mini-card">
+      <div class="mock-img" style="height: 110px;">👗 Paris Fashion Week</div>
+      <p><strong>Fashion:</strong> Bold minimalism and digital fabrics take center stage at Schiaparelli.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mock-img" style="height: 110px;">🎤 Music Awards</div>
+      <p><strong>Entertainment:</strong> Turing Music Awards 2026: Full list of winners and standout performances.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mock-img" style="height: 110px;">📜 Politics Live</div>
+      <p><strong>Politics:</strong> Presidential candidates clash over climate tech in fiery debate.</p>
+    </div>
+    <div class="mini-card">
+      <div class="mock-img" style="height: 110px;">🧥 Street Style</div>
+      <p><strong>Fashion:</strong> Tokyo streetwear meets Milan luxury — 12 looks you need to see.</p>
+    </div>
+  </div>
+
+  <!-- Breaking & finance ticker (extra professional touch) -->
+  <div style="background:#f7f3ea; padding: 12px 24px; margin: 0 0 16px 0; border-top:1px solid #ddd; border-bottom:1px solid #ddd; font-family: monospace;">
+    🔔 LIVE MARKETS: S&P 500 +0.8% | BTC $71,430 | Turing Tech ETF jumps 2.1% | Oil $82.40/bbl | 10Y yield 4.12%
+  </div>
+
+  <!-- ==========================================================
+       FOOTER section: complete with links, about, archives, social
+  ========================================================== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Turingtech News</h4>
+        <p>Trusted insights in technology, finance, and global affairs. Founded 2024, backed by Turing Media Group.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sections</h4>
+        <p><a href="#">Politics</a> · <a href="#">Finance</a> · <a href="#">Tech</a> · <a href="#">Sports</a> · <a href="#">Health</a> · <a href="#">Fashion</a> · <a href="#">Weather</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <p><a href="#">About Us</a><br><a href="#">Careers</a><br><a href="#">Advertise with us</a><br><a href="#">Ethics & Standards</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>Subscribe & Apps</h4>
+        <p>Digital Access <br> Print Edition <br> iOS / Android App</p>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2026 Turingtech News. All rights reserved. “Wall Street Journal” style inspired layout. Data delayed 15 min. Privacy Policy | Terms of Use | Cookie Preferences
+    </div>
+  </footer>
+</div>
+<!-- 
+  ==================================================================
+  ADDITIONAL ENGINEERING NOTES FOR TEAM:
+  - The ad slots are clearly marked: top banner (.top-ad-wrapper) and side panel (.sidebar-ad). 
+  - For dynamic weather data, integrate external API (OpenWeather) inside .weather-today.
+  - Each card and story contains semantic classes for easy A/B testing or dynamic injection via JS.
+  - To add infinite scroll or load more articles, use the .news-grid container.
+  - Right rail has modular blocks, can be reordered.
+  - CSS Grid system is flexible; update media queries for further responsiveness.
+  - Icons can be replaced with fontawesome or custom SVGs.
+  ==================================================================
+-->
+</body>
+</html>

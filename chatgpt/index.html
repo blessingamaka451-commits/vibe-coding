@@ -1,0 +1,857 @@
+<!-- 
+========================================================
+TURINGTECH NEWS - ONLINE NEWSPAPER LANDING PAGE
+Inspired by the structure of the Wall Street Journal
+Built with HTML & CSS only
+
+TEAM NOTES:
+- Sections are clearly commented for easy collaboration
+- Placeholder spaces added for adverts
+- Easily scalable for backend/API integration
+- Responsive layout included
+========================================================
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Turingtech News</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    /* =========================================
+       GLOBAL RESET
+    ========================================= */
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    body{
+      font-family:'Roboto', sans-serif;
+      background:#f4f4f4;
+      color:#111;
+      line-height:1.6;
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    img{
+      width:100%;
+      display:block;
+    }
+
+    /* =========================================
+       TOP BREAKING NEWS BAR
+    ========================================= */
+
+    .top-bar{
+      background:#111;
+      color:white;
+      padding:10px 5%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:14px;
+    }
+
+    .top-bar-left{
+      display:flex;
+      gap:20px;
+    }
+
+    .top-bar-right{
+      display:flex;
+      gap:15px;
+    }
+
+    /* =========================================
+       MAIN HEADER
+    ========================================= */
+
+    header{
+      background:white;
+      border-bottom:1px solid #ddd;
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .main-header{
+      padding:20px 5%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    /* Newspaper Logo */
+
+    .logo{
+      text-align:center;
+      flex:1;
+    }
+
+    .logo h1{
+      font-family:'Merriweather', serif;
+      font-size:52px;
+      font-weight:900;
+      letter-spacing:1px;
+    }
+
+    .logo p{
+      font-size:13px;
+      color:#666;
+      margin-top:5px;
+    }
+
+    /* Search Box */
+
+    .search-box{
+      width:250px;
+      display:flex;
+      align-items:center;
+      border:1px solid #ccc;
+      padding:10px;
+      border-radius:5px;
+      background:#fafafa;
+    }
+
+    .search-box input{
+      border:none;
+      background:none;
+      outline:none;
+      width:100%;
+    }
+
+    /* =========================================
+       NAVIGATION MENU
+    ========================================= */
+
+    nav{
+      background:white;
+      border-top:1px solid #ddd;
+      border-bottom:1px solid #ddd;
+    }
+
+    .nav-links{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      list-style:none;
+      gap:25px;
+      padding:15px;
+      font-weight:500;
+    }
+
+    .nav-links li{
+      position:relative;
+    }
+
+    .nav-links li:hover{
+      color:#0077cc;
+      cursor:pointer;
+    }
+
+    /* =========================================
+       ADVERTISEMENT BANNER
+       TEAM CAN REPLACE WITH GOOGLE ADS
+    ========================================= */
+
+    .top-advert{
+      width:90%;
+      height:120px;
+      background:#ddd;
+      margin:30px auto;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:28px;
+      color:#666;
+      border:2px dashed #999;
+    }
+
+    /* =========================================
+       HERO SECTION
+    ========================================= */
+
+    .hero{
+      width:90%;
+      margin:auto;
+      display:grid;
+      grid-template-columns:2fr 1fr;
+      gap:30px;
+    }
+
+    /* Main Featured Story */
+
+    .main-story{
+      background:white;
+      padding:20px;
+      border:1px solid #ddd;
+    }
+
+    .main-story img{
+      height:500px;
+      object-fit:cover;
+      margin-bottom:20px;
+    }
+
+    .main-story h2{
+      font-family:'Merriweather', serif;
+      font-size:42px;
+      margin-bottom:15px;
+      line-height:1.3;
+    }
+
+    .main-story p{
+      color:#555;
+      font-size:17px;
+    }
+
+    /* Side Headlines */
+
+    .side-news{
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+
+    .side-card{
+      background:white;
+      border:1px solid #ddd;
+      padding:15px;
+    }
+
+    .side-card img{
+      height:180px;
+      object-fit:cover;
+      margin-bottom:10px;
+    }
+
+    .side-card h3{
+      font-family:'Merriweather', serif;
+      font-size:22px;
+      margin-bottom:10px;
+    }
+
+    /* Side Advert */
+
+    .side-ad{
+      height:300px;
+      background:#ddd;
+      border:2px dashed #999;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      color:#666;
+      font-size:22px;
+    }
+
+    /* =========================================
+       NEWS GRID SECTION
+    ========================================= */
+
+    .news-section{
+      width:90%;
+      margin:50px auto;
+    }
+
+    .section-title{
+      font-family:'Merriweather', serif;
+      font-size:34px;
+      margin-bottom:25px;
+      border-bottom:3px solid #111;
+      padding-bottom:10px;
+    }
+
+    /* Grid Layout */
+
+    .news-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .news-card{
+      background:white;
+      border:1px solid #ddd;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .news-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .news-card img{
+      height:220px;
+      object-fit:cover;
+    }
+
+    .news-content{
+      padding:20px;
+    }
+
+    .news-content h3{
+      font-family:'Merriweather', serif;
+      margin-bottom:15px;
+      font-size:24px;
+    }
+
+    .news-content p{
+      color:#666;
+      font-size:15px;
+    }
+
+    /* =========================================
+       WEATHER WIDGET SECTION
+    ========================================= */
+
+    .weather-box{
+      background:white;
+      border:1px solid #ddd;
+      padding:30px;
+      margin-top:40px;
+      text-align:center;
+    }
+
+    .weather-box h2{
+      font-family:'Merriweather', serif;
+      margin-bottom:20px;
+      font-size:36px;
+    }
+
+    .weather-info{
+      display:flex;
+      justify-content:center;
+      gap:40px;
+      flex-wrap:wrap;
+    }
+
+    .weather-item{
+      padding:20px;
+      background:#f7f7f7;
+      border-radius:10px;
+      width:200px;
+    }
+
+    .weather-item i{
+      font-size:40px;
+      margin-bottom:15px;
+      color:#0077cc;
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+
+    footer{
+      background:#111;
+      color:white;
+      margin-top:60px;
+      padding:50px 5%;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:40px;
+    }
+
+    .footer-column h3{
+      margin-bottom:20px;
+      font-size:22px;
+      font-family:'Merriweather', serif;
+    }
+
+    .footer-column ul{
+      list-style:none;
+    }
+
+    .footer-column ul li{
+      margin-bottom:12px;
+      color:#ccc;
+    }
+
+    .social-icons{
+      display:flex;
+      gap:15px;
+      margin-top:20px;
+    }
+
+    .social-icons i{
+      font-size:24px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .social-icons i:hover{
+      color:#0077cc;
+    }
+
+    .copyright{
+      text-align:center;
+      margin-top:40px;
+      border-top:1px solid #333;
+      padding-top:20px;
+      color:#aaa;
+    }
+
+    /* =========================================
+       RESPONSIVE DESIGN
+    ========================================= */
+
+    @media(max-width:1200px){
+
+      .news-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .hero{
+        grid-template-columns:1fr;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      .logo h1{
+        font-size:38px;
+      }
+
+      .news-grid{
+        grid-template-columns:1fr;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .main-story h2{
+        font-size:30px;
+      }
+
+    }
+
+    @media(max-width:500px){
+
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+
+      .main-header{
+        flex-direction:column;
+        gap:20px;
+      }
+
+      .search-box{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       TOP BREAKING NEWS BAR
+  ========================================== -->
+
+  <div class="top-bar">
+
+    <div class="top-bar-left">
+      <span><strong>Breaking:</strong> Global AI Market Expands Rapidly</span>
+      <span>Tuesday, May 12, 2026</span>
+    </div>
+
+    <div class="top-bar-right">
+      <i class="fab fa-facebook"></i>
+      <i class="fab fa-twitter"></i>
+      <i class="fab fa-instagram"></i>
+      <i class="fab fa-youtube"></i>
+    </div>
+
+  </div>
+
+  <!-- =========================================
+       HEADER
+  ========================================== -->
+
+  <header>
+
+    <div class="main-header">
+
+      <!-- Search -->
+
+      <div class="search-box">
+        <input type="text" placeholder="Search news...">
+        <i class="fa fa-search"></i>
+      </div>
+
+      <!-- Logo -->
+
+      <div class="logo">
+        <h1>Turingtech News</h1>
+        <p>Truth • Technology • Finance • Global News</p>
+      </div>
+
+      <!-- Weather Display -->
+
+      <div>
+        <strong>Port Harcourt</strong><br>
+        29°C Cloudy
+      </div>
+
+    </div>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+      <ul class="nav-links">
+
+        <li>News</li>
+        <li>Finance</li>
+        <li>Sports</li>
+        <li>Technology</li>
+        <li>Health</li>
+        <li>Entertainment</li>
+        <li>Politics</li>
+        <li>Fashion</li>
+        <li>Weather</li>
+
+      </ul>
+
+    </nav>
+
+  </header>
+
+  <!-- =========================================
+       ADVERTISEMENT SPACE
+  ========================================== -->
+
+  <div class="top-advert">
+    Advertisement Banner Area
+  </div>
+
+  <!-- =========================================
+       HERO SECTION
+  ========================================== -->
+
+  <section class="hero">
+
+    <!-- MAIN STORY -->
+
+    <div class="main-story">
+
+      <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1600&auto=format&fit=crop">
+
+      <h2>
+        AI Revolution Reshapes Global Economy As Tech Stocks Reach Historic Highs
+      </h2>
+
+      <p>
+        Investors continue to pour billions into artificial intelligence,
+        cloud infrastructure, and semiconductor companies as markets
+        anticipate the next phase of digital transformation worldwide.
+      </p>
+
+    </div>
+
+    <!-- SIDE STORIES -->
+
+    <div class="side-news">
+
+      <div class="side-card">
+
+        <img src="https://images.unsplash.com/photo-1521417531039-573e9b8f3f6d?q=80&w=1200&auto=format&fit=crop">
+
+        <h3>
+          Champions League Final Draws Global Audience
+        </h3>
+
+        <p>
+          Football fans prepare for one of the biggest finals in recent history.
+        </p>
+
+      </div>
+
+      <div class="side-card">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+        <h3>
+          Tech Startups Push Nigeria's Digital Economy Forward
+        </h3>
+
+        <p>
+          Young innovators continue building impactful products across Africa.
+        </p>
+
+      </div>
+
+      <!-- SIDE ADVERT -->
+
+      <div class="side-ad">
+        Side Advertisement
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       NEWS CATEGORY SECTION
+  ========================================== -->
+
+  <section class="news-section">
+
+    <h2 class="section-title">Latest Headlines</h2>
+
+    <div class="news-grid">
+
+      <!-- CARD 1 -->
+
+      <div class="news-card">
+
+        <img src="https://images.unsplash.com/photo-1556740749-887f6717d7e4?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+
+          <h3>Finance Markets Rally Amid Economic Recovery</h3>
+
+          <p>
+            Investors see strong gains as inflation begins to slow globally.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 2 -->
+
+      <div class="news-card">
+
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+
+          <h3>Technology Giants Invest Heavily In AI Research</h3>
+
+          <p>
+            Companies race to dominate the next generation of intelligent systems.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 3 -->
+
+      <div class="news-card">
+
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+
+          <h3>Health Experts Recommend Better Lifestyle Habits</h3>
+
+          <p>
+            Doctors encourage balanced nutrition and daily exercise routines.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 4 -->
+
+      <div class="news-card">
+
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+
+          <h3>Fashion Industry Embraces Sustainable Materials</h3>
+
+          <p>
+            Designers focus on environmentally friendly production techniques.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 5 -->
+
+      <div class="news-card">
+
+        <img src="https://images.unsplash.com/photo-1541963463532-d68292c34b19?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+
+          <h3>Politics Shape International Trade Agreements</h3>
+
+          <p>
+            Leaders negotiate policies affecting global commerce and technology.
+          </p>
+
+        </div>
+
+      </div>
+
+      <!-- CARD 6 -->
+
+      <div class="news-card">
+
+        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="news-content">
+
+          <h3>Entertainment Industry Sees Streaming Growth</h3>
+
+          <p>
+            New digital platforms continue attracting millions of subscribers.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- =========================================
+         WEATHER SECTION
+    ========================================== -->
+
+    <div class="weather-box">
+
+      <h2>Today's Weather</h2>
+
+      <div class="weather-info">
+
+        <div class="weather-item">
+          <i class="fas fa-cloud-sun"></i>
+          <h3>Port Harcourt</h3>
+          <p>29°C</p>
+        </div>
+
+        <div class="weather-item">
+          <i class="fas fa-sun"></i>
+          <h3>Lagos</h3>
+          <p>31°C</p>
+        </div>
+
+        <div class="weather-item">
+          <i class="fas fa-cloud-rain"></i>
+          <h3>Abuja</h3>
+          <p>25°C</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
+
+  <footer>
+
+    <div class="footer-grid">
+
+      <!-- ABOUT -->
+
+      <div class="footer-column">
+
+        <h3>About</h3>
+
+        <ul>
+          <li>Company</li>
+          <li>Leadership</li>
+          <li>Careers</li>
+          <li>Newsroom</li>
+        </ul>
+
+      </div>
+
+      <!-- SECTIONS -->
+
+      <div class="footer-column">
+
+        <h3>Sections</h3>
+
+        <ul>
+          <li>Politics</li>
+          <li>Technology</li>
+          <li>Sports</li>
+          <li>Health</li>
+        </ul>
+
+      </div>
+
+      <!-- SERVICES -->
+
+      <div class="footer-column">
+
+        <h3>Services</h3>
+
+        <ul>
+          <li>Advertise</li>
+          <li>Newsletter</li>
+          <li>Subscriptions</li>
+          <li>Mobile Apps</li>
+        </ul>
+
+      </div>
+
+      <!-- SOCIAL -->
+
+      <div class="footer-column">
+
+        <h3>Connect With Us</h3>
+
+        <div class="social-icons">
+
+          <i class="fab fa-facebook"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-linkedin"></i>
+          <i class="fab fa-youtube"></i>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+
+    <div class="copyright">
+      © 2026 Turingtech News. All Rights Reserved.
+    </div>
+
+  </footer>
+
+</body>
+</html>
